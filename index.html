@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Calibr8: the right question, in the right amount, every day." />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Calibr8</title>
+    <script>
+      // Apply the saved theme before first paint (no flash). Falls back to the system setting.
+      try {
+        var t = localStorage.getItem('calibr8.theme');
+        var s = localStorage.getItem('calibr8.skin');
+        var d = document.documentElement;
+        d.dataset.theme = t || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        if (s && s !== 'default') d.dataset.skin = s;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
