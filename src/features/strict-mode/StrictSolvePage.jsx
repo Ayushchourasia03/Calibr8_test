@@ -101,7 +101,7 @@ export function StrictSolvePage() {
         <span className="text-muted">Away</span>
         {Array.from({ length: STRICT.longAwaysToLock }, (_, i) => <i key={i} className={cn('h-2 w-6 rounded-full', i < state.longAways ? 'bg-warn' : 'bg-fill-2')} />)}
       </span>
-      <span className="font-mono text-lg font-bold tabular-nums" aria-label="Time on question">{duration(elapsed)}</span>
+      <span className="font-mono text-lg font-medium tabular-nums" aria-label="Time on question">{duration(elapsed)}</span>
       <span className="inline-flex h-10 items-center gap-2 rounded-pill border border-line bg-card-2 px-3 text-[13px]"><Coin /><b>{fmt(me.coins)}</b></span>
       <ThemeToggle />
     </>
@@ -109,7 +109,7 @@ export function StrictSolvePage() {
 
   return (
     <FocusLayout bar={bar}>
-      <div className="mb-4 flex flex-wrap items-center gap-3.5 rounded-md border border-danger/35 bg-danger-bg px-3.5 py-2.5 text-[13px] font-semibold" role="note">
+      <div className="mb-4 flex flex-wrap items-center gap-3.5 rounded-md border border-danger/35 bg-danger-bg px-3.5 py-2.5 text-[13px] font-medium" role="note">
         <span className="inline-flex items-center gap-1.5"><Copy size={14} aria-hidden="true" /> Paste blocked</span>
         <span className="inline-flex items-center gap-1.5"><EyeOff size={14} aria-hidden="true" /> No hints</span>
         <span className="inline-flex items-center gap-1.5"><X size={14} aria-hidden="true" /> No dry run</span>
@@ -132,7 +132,7 @@ export function StrictSolvePage() {
           </div>
           <CodeEditor value={value} onChange={setCode} language={lang} strict onMount={onEditorMount} readOnly={state.phase === PHASE.LOCKED || state.phase === PHASE.SUBMITTED} />
           <div className="border-t border-line px-4 py-3.5 font-mono text-[13px] text-code-fg">
-            <span className="font-sans text-xs font-semibold tracking-[0.05em] text-muted uppercase">Last result</span>
+            <span className="font-sans text-xs font-medium tracking-[0.05em] text-muted uppercase">Last result</span>
             <p className="mt-1 mb-0">{result ? `Verdict: ${result.verdict} · Tier ${result.tier} reached` : 'No submission yet'} <span className="text-muted">(strict shows verdict and tier only)</span></p>
           </div>
           <div className="flex flex-wrap items-center gap-2 border-t border-line bg-fill p-2.5">

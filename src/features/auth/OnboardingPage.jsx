@@ -67,7 +67,7 @@ export function OnboardingPage() {
         <div className="grid gap-2 md:grid-cols-2">
           {topics.data?.filter((t) => selected.has(t.slug)).map((t) => (
             <div key={t.slug} className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-line bg-card-2 px-3.5 py-2.5">
-              <span className="font-semibold text-fg">{t.name}</span>
+              <span className="font-medium text-fg">{t.name}</span>
               <Segmented label={`${t.name} level`} tone="level" size="sm" value={perTopic[t.slug] ?? bar} onChange={(v) => setPerTopic((p) => ({ ...p, [t.slug]: v }))} options={LEVELS.map((l) => ({ value: l, label: LEVEL_LABEL[l] }))} />
             </div>
           ))}

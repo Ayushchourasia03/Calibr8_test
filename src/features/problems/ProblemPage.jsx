@@ -27,7 +27,7 @@ function ReportDialog({ problemId, onClose }) {
       <p className="text-muted">Reports from users with a good record carry more weight. Fixed tests create a new version, so earlier scores are never changed unfairly.</p>
       <form onSubmit={submit}>
         <fieldset className="my-4 grid gap-2">
-          <legend className="mb-2 text-[13px] font-semibold">What is wrong?</legend>
+          <legend className="mb-2 text-[13px] font-medium">What is wrong?</legend>
           {[['unclear', 'The statement is unclear'], ['wrong-test', 'A test case looks wrong'], ['time-limit', 'Time limits feel unfair for my language'], ['other', 'Something else']].map(([v, l]) => (
             <label key={v} className={`flex cursor-pointer items-center gap-3 rounded-md border px-4 py-3 ${reason === v ? 'border-accent bg-fill-2' : 'border-line-strong bg-card-2'}`}>
               <input type="radio" value={v} className="size-4 accent-accent" {...register('reason')} /> {l}
@@ -95,7 +95,7 @@ export function ProblemPage() {
                 </div>
               </Card>
             </div>
-            <aside className="flex flex-col gap-4 lg:sticky lg:top-[94px]">
+            <aside className="flex flex-col gap-4 lg:sticky lg:top-20">
               <Card>
                 <CardHead as="h3" title="Scoring for you" />
                 <TierLadder rungs={[1, 2, 3].map((t) => ({ tier: t, points: scoreFor({ basePoints: p.basePoints, tierReached: t }), reached: true }))} />

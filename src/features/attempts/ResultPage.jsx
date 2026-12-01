@@ -13,7 +13,7 @@ export function GradedQuestion({ name, prompt, options, answer, right, wrong, on
   const correct = picked === answer;
   return (
     <fieldset className="mb-5">
-      <legend className="mb-3 font-semibold">{prompt}</legend>
+      <legend className="mb-3 font-medium">{prompt}</legend>
       {children}
       <div className={cn('grid gap-2', options.length <= 4 && 'sm:grid-cols-2')}>
         {options.map((o, i) => {
@@ -28,7 +28,7 @@ export function GradedQuestion({ name, prompt, options, answer, right, wrong, on
               )}
             >
               <input type="radio" name={name} className="sr-only" checked={isPicked} onChange={() => { setPicked(i); onAnswer?.(i, i === answer); }} />
-              <span className="grid size-7 shrink-0 place-items-center rounded-[8px] bg-fill-2 font-mono text-xs font-bold text-accent-text">{String.fromCharCode(65 + i)}</span>
+              <span className="grid size-7 shrink-0 place-items-center rounded-[8px] bg-fill-2 font-mono text-xs font-medium text-accent-text">{String.fromCharCode(65 + i)}</span>
               {o}
             </label>
           );
@@ -62,10 +62,10 @@ export function ResultPage() {
       <PageHeader crumbs={[['Problems', '/problems'], [p.title, `/problems/${problemId}`], ['Result']]} title={sub.tier === 3 ? 'Accepted' : `Tier ${sub.tier} reached`} />
       <Card variant="feature" className="mb-6">
         <div className="flex flex-wrap items-center gap-4">
-          <Ring value={sub.tier / 3} size={110}>{Math.round((sub.tier / 3) * 100)}%<small className="block text-[10px] font-semibold text-muted">Tier {sub.tier}</small></Ring>
+          <Ring value={sub.tier / 3} size={110}>{Math.round((sub.tier / 3) * 100)}%<small className="block text-[10px] font-medium text-muted">Tier {sub.tier}</small></Ring>
           <div className="min-w-[220px] grow">
             <Tag tone={sub.tier === 3 ? 'ok' : 'warn'}>{sub.tier === 3 ? <><Check size={13} aria-hidden="true" /> Accepted</> : 'Partial'}</Tag>
-            <p className="mt-1 mb-0 font-display text-[34px] font-bold tracking-tight">+{sub.points} points</p>
+            <p className="mt-1 mb-0 font-display text-[34px] font-medium tracking-tight">+{sub.points} points</p>
             <p className="m-0 text-muted">{sub.mode === 'strict' ? 'Strict mode' : 'Relaxed mode'}{sub.verified && <> · clean record <Verified /> verified</>}</p>
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -115,12 +115,12 @@ export function ResultPage() {
           </Card>
         </div>
 
-        <aside className="flex flex-col gap-4 lg:sticky lg:top-[94px]">
+        <aside className="flex flex-col gap-4 lg:sticky lg:top-20">
           <Card>
             <CardHead as="h3" title="Similar problems" />
             <List>
               {[['max-profit-window', 'Max Profit Window', 'Sliding window', 'medium'], ['calm-window-ii', 'Calm Window II', 'Monotonic deque', 'hard'], ['quiet-hours-merge', 'Quiet Hours Merge', 'Arrays', 'medium']].map(([id, t, topic, d]) => (
-                <div key={id} className="flex w-full items-center gap-3"><div className="grow"><Link className="font-semibold" to={`/problems/${id}`}>{t}</Link><div className="text-[13px] text-muted">{topic}</div></div><DiffTag difficulty={d} /></div>
+                <div key={id} className="flex w-full items-center gap-3"><div className="grow"><Link className="font-medium" to={`/problems/${id}`}>{t}</Link><div className="text-[13px] text-muted">{topic}</div></div><DiffTag difficulty={d} /></div>
               ))}
             </List>
           </Card>

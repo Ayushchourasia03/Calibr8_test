@@ -30,7 +30,7 @@ export function TrackPage() {
                   {t.components.map((c) => <LabeledProgress key={c.name} label={<>{c.name} <span className="text-subtle">· weight {c.weight}</span></>} valueText={`${Math.round(Math.min(1, c.value / c.target) * 100)}%`} value={Math.min(1, c.value / c.target)} />)}
                 </Card>
               </div>
-              <aside className="flex flex-col gap-4 lg:sticky lg:top-[94px]">
+              <aside className="flex flex-col gap-4 lg:sticky lg:top-20">
                 <Card><CardHead as="h3" title="Topics and targets" />
                   <List>{t.topics.map(([n, h, r2, tg]) => <div key={n} className="flex w-full items-center gap-3"><span className="grow">{n}</span><Status health={h} /><span className="text-[13px] text-muted tabular-nums">{r2} / {tg}</span></div>)}</List>
                 </Card>

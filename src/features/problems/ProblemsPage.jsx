@@ -90,7 +90,7 @@ export function ProblemsPage() {
           {(q.data?.items ?? []).map((p) => (
             <tr key={p.id}>
               <td className="w-10"><StatusIcon status={p.status} /></td>
-              <td><Link className="font-semibold text-fg no-underline hover:text-accent-text hover:underline" to={problemHref(p)}>{p.title}</Link>{p.verified && <> <Verified /></>}</td>
+              <td><Link className="font-medium text-fg no-underline hover:text-accent-text hover:underline" to={problemHref(p)}>{p.title}</Link>{p.verified && <> <Verified /></>}</td>
               <td>{p.topic}</td>
               <td><DiffTag difficulty={p.difficulty} /></td>
               <td className="text-right tabular-nums">{Math.round(p.acceptance * 100)}%</td>
@@ -120,7 +120,7 @@ function PagerBtn({ current, disabled, onClick, label, children }) {
       disabled={disabled}
       aria-label={label}
       aria-current={current ? 'page' : undefined}
-      className={`inline-grid h-[38px] min-w-[38px] cursor-pointer place-items-center rounded-[12px] border px-2.5 text-sm font-semibold disabled:cursor-default disabled:opacity-40 ${current ? 'border-transparent bg-grad text-white' : 'border-line hover:border-accent'}`}
+      className={`inline-grid h-[38px] min-w-[38px] cursor-pointer place-items-center rounded-[12px] border px-2.5 text-sm font-medium disabled:cursor-default disabled:opacity-40 ${current ? 'border-transparent bg-grad text-white' : 'border-line hover:border-accent'}`}
     >
       {children}
     </button>

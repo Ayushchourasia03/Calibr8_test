@@ -55,10 +55,10 @@ export function CheckoutPage() {
                   <div className="mt-6 flex justify-end gap-2"><Button variant="ghost" to="/store">Cancel</Button><Button type="submit" size="lg" loading={order.isPending}>Pay ₹{pack.inr}</Button></div>
                 </form>
               </Card>
-              <aside className="flex flex-col gap-4 lg:sticky lg:top-[94px]">
+              <aside className="flex flex-col gap-4 lg:sticky lg:top-20">
                 <Card>
                   <CardHead as="h3" title="Order" />
-                  <dl className="grid grid-cols-[max-content_1fr] gap-x-5 gap-y-2 text-sm"><dt className="text-muted">Item</dt><dd className="m-0 font-semibold">{fmt(pack.coins)} coins</dd><dt className="text-muted">Bonus</dt><dd className="m-0 font-semibold">{pack.label}</dd><dt className="text-muted">Total</dt><dd className="m-0 font-semibold">₹{pack.inr}.00</dd></dl>
+                  <dl className="grid grid-cols-[max-content_1fr] gap-x-5 gap-y-2 text-sm"><dt className="text-muted">Item</dt><dd className="m-0 font-medium">{fmt(pack.coins)} coins</dd><dt className="text-muted">Bonus</dt><dd className="m-0 font-medium">{pack.label}</dd><dt className="text-muted">Total</dt><dd className="m-0 font-medium">₹{pack.inr}.00</dd></dl>
                   <hr className="my-4 border-line" />
                   <p className="m-0 text-xs text-muted">Coins only. Money never buys score or rating. Credited exactly once.</p>
                 </Card>

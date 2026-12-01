@@ -46,28 +46,28 @@ function ShareCards({ p }) {
   const url = `${location.origin}/u/${p.handle}`;
   return (
     <>
-      <div className="flex flex-wrap items-start gap-6">
-        <div className="flex aspect-[1.91/1] w-full max-w-[560px] flex-col justify-between rounded-[18px] border border-[rgba(124,192,255,.4)] bg-[#050a18] p-7 text-[#eaf2ff] shadow-[0_30px_70px_-30px_rgba(47,139,255,.7)] max-sm:aspect-auto max-sm:gap-5"
+      <div className="grid items-stretch gap-5 sm:grid-cols-[minmax(0,1fr)_168px]">
+        <div className="flex aspect-[1.91/1] w-full flex-col justify-between rounded-[18px] border border-[rgba(124,192,255,.4)] bg-[#050a18] p-7 text-[#eaf2ff] shadow-[0_30px_70px_-30px_rgba(47,139,255,.7)] max-sm:aspect-auto max-sm:gap-5"
           style={{ backgroundImage: 'radial-gradient(400px 220px at 0% 0%, rgba(47,139,255,.55), transparent 70%), radial-gradient(300px 200px at 100% 100%, rgba(139,123,255,.4), transparent 70%)' }} role="img" aria-label="LinkedIn card preview">
-          <div className="flex items-center justify-between"><span className="font-display text-xl font-bold">Calibr<b className="text-[#7cc0ff]">8</b></span><span className="inline-flex items-center gap-1.5 rounded-pill border border-white/15 bg-white/8 px-2.5 py-0.5 text-xs text-[#cfe3ff]"><ShieldCheck size={13} aria-hidden="true" /> Verified stats</span></div>
-          <div><div className="font-display text-[26px] font-bold">{p.name}</div><div className="text-[13px] text-[#9fb4d6]">{p.college.name} · {p.branch} {p.batch}</div></div>
+          <div className="flex items-center justify-between"><span className="font-display text-xl font-medium">Calibr<b className="text-[#7cc0ff]">8</b></span><span className="inline-flex items-center gap-1.5 rounded-pill border border-white/15 bg-white/8 px-2.5 py-0.5 text-xs text-[#cfe3ff]"><ShieldCheck size={13} aria-hidden="true" /> Verified stats</span></div>
+          <div><div className="font-display text-[26px] font-medium">{p.name}</div><div className="text-[13px] text-[#9fb4d6]">{p.college.name} · {p.branch} {p.batch}</div></div>
           <div className="grid grid-cols-4 gap-2.5 max-sm:grid-cols-2">
             {[[tierFor(p.rating).name, 'Tier'], [fmt(p.rating), 'Rating'], [p.verifiedSolves, 'Verified solves'], [p.streak, 'Day streak']].map(([v, l]) => <div key={l}><b className="block font-display text-[22px]">{v}</b><span className="text-[11px] text-[#9fb4d6]">{l}</span></div>)}
           </div>
           <div className="text-[11px] text-[#9fb4d6]">calibr8.app/u/{p.handle}</div>
         </div>
-        <div className="relative aspect-[9/16] w-[200px] shrink-0 overflow-hidden rounded-[24px] text-white shadow-[0_30px_60px_-24px_rgba(139,123,255,.8)]" style={{ background: 'linear-gradient(165deg, var(--accent), var(--accent-3) 55%, #ff4f9a)' }} role="img" aria-label="Instagram clip preview">
+        <div className="relative aspect-[9/16] w-[168px] shrink-0 self-center overflow-hidden rounded-[22px] max-sm:mx-auto text-white shadow-[0_30px_60px_-24px_rgba(139,123,255,.8)]" style={{ background: 'linear-gradient(165deg, var(--accent), var(--accent-3) 55%, #ff4f9a)' }} role="img" aria-label="Instagram clip preview">
           <div className="absolute inset-x-0 top-3.5 z-1 text-center font-display text-[13px] font-extrabold opacity-90">Calibr8</div>
           <div className="h-full animate-clip">
             {[['Rank up', tierFor(p.rating).name, 'after 14 days'], ['Streak', `${p.streak}`, 'days in a row'], ['Verified', p.verifiedSolves, 'strict solves']].map(([a, b, c]) => (
               <div key={a} className="flex h-full flex-col items-center justify-center gap-1.5 p-5 text-center">
-                <span className="text-[13px] font-bold tracking-[0.08em] uppercase opacity-90">{a}</span><b className="font-display text-[46px] leading-none tracking-tight">{b}</b><span className="text-[13px] font-bold tracking-[0.08em] uppercase opacity-90">{c}</span>
+                <span className="text-[13px] font-medium tracking-[0.08em] uppercase opacity-90">{a}</span><b className="font-display text-[38px] leading-none tracking-tight">{b}</b><span className="text-[13px] font-medium tracking-[0.08em] uppercase opacity-90">{c}</span>
               </div>
             ))}
           </div>
         </div>
       </div>
-      <div className="mt-6 flex flex-wrap gap-2">
+      <div className="mt-5 flex flex-wrap gap-2">
         <Button><Download size={16} aria-hidden="true" /> Download card</Button>
         <Button variant="ghost" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`} target="_blank" rel="noreferrer"><Share2 size={16} aria-hidden="true" /> Share to LinkedIn</Button>
         <Button variant="ghost"><Video size={16} aria-hidden="true" /> Make Instagram clip</Button>
@@ -90,11 +90,11 @@ export function ProfileView({ handle = 'me', own = true }) {
   const strongest = [...p.topics].sort((a, b) => b.rating - a.rating).slice(0, 5);
   return (
     <>
-      <Card variant="feature" className="mb-6">
+      <Card variant="feature" className="mb-5 p-7 max-sm:p-5">
         <div className="flex flex-wrap items-center gap-5">
           <Avatar initials={p.initials} size={84} />
           <div className="min-w-[240px] grow">
-            <h1 className="mb-1 text-[32px] text-grad">{p.name}</h1>
+            <h1 className="mb-1 text-[30px] tracking-[-0.035em]">{p.name}</h1>
             <div className="flex flex-wrap items-center gap-2 text-[13px] text-muted">
               <span>@{p.handle}</span><span>·</span>
               <span className="inline-flex items-center gap-1.5"><Building2 size={14} aria-hidden="true" />{p.college.name}{p.college.verified && <Verified label="College verified" />}</span><span>·</span><span>{p.branch} · {p.batch}</span>
@@ -109,7 +109,7 @@ export function ProfileView({ handle = 'me', own = true }) {
           {own && <div className="flex gap-2"><Button variant="ghost" to="/settings"><Settings size={16} aria-hidden="true" /> Edit profile</Button><Button href="#share"><Share2 size={16} aria-hidden="true" /> Share</Button></div>}
         </div>
       </Card>
-      <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="mb-5 grid grid-cols-2 gap-4 lg:grid-cols-4">
         <Card pad="sm"><Stat label="Rating" value={fmt(p.rating)} delta={`+${p.ratingMonth} this month`} /></Card>
         <Card pad="sm"><Stat label="Score" value={fmt(p.score)} /></Card>
         <Card pad="sm"><Stat label="Streak" value={`${p.streak} days`} note={`Longest ${p.longestStreak}`} /></Card>
@@ -127,7 +127,7 @@ export function ProfileView({ handle = 'me', own = true }) {
           </Card>
           {own && <Card id="share"><CardHead title="Share your progress" sub="A clean landscape card for LinkedIn and a short vertical clip for Instagram, generated from your own data." /><ShareCards p={p} /></Card>}
         </div>
-        <aside className="flex flex-col gap-4 lg:sticky lg:top-[94px]">
+        <aside className="flex flex-col gap-4 lg:sticky lg:top-20">
           <Card>
             <CardHead as="h3" title="Strongest topics" />
             <List>{strongest.map((t) => <div key={t.slug} className="flex w-full items-center gap-3"><IconBox><Icon name={t.icon} size={15} /></IconBox><span className="grow"><b>{t.name}</b><span className="block text-[13px] text-muted">{t.solved} solved</span></span><Status health={t.health} /><span className="tabular-nums">{fmt(t.rating)}</span></div>)}</List>
@@ -137,8 +137,8 @@ export function ProfileView({ handle = 'me', own = true }) {
             <CardHead as="h3" title="Badges" />
             <div className="grid grid-cols-[repeat(auto-fill,minmax(110px,1fr))] gap-3">
               {p.badges.map(([ic, name, earned]) => (
-                <div key={name} className={cn('flex flex-col items-center gap-2 rounded-lg border border-line bg-card-2 px-2.5 py-4 text-center text-[12.5px] font-semibold', !earned && 'opacity-45')}>
-                  <span className={cn('grid size-13 place-items-center rounded-full', earned ? 'bg-grad text-white shadow-btn' : 'bg-fill-2 text-muted')}><Icon name={ic} size={22} /></span>
+                <div key={name} className={cn('flex flex-col items-center gap-2 rounded-lg border border-line bg-card-2 px-2.5 py-4 text-center text-[12.5px] font-medium', earned ? 'text-fg' : 'border-dashed', !earned && 'opacity-45')}>
+                  <span className={cn('grid size-11 place-items-center rounded-[12px]', earned ? 'bg-grad text-white shadow-btn' : 'bg-fill-2 text-muted')}><Icon name={ic} size={20} /></span>
                   {name}<span className="sr-only">{earned ? '(earned)' : '(locked)'}</span>
                 </div>
               ))}

@@ -61,7 +61,7 @@ export function Modal({ open, onClose, title, icon, children, footer, size = 'md
         )}
       >
         {dismissable && (
-          <button type="button" onClick={onClose} aria-label="Close" className="absolute top-4 right-4 grid size-[38px] cursor-pointer place-items-center rounded-full border border-line-strong bg-card-2 hover:border-accent">
+          <button type="button" onClick={onClose} aria-label="Close" className="absolute top-4 right-4 grid size-8 cursor-pointer place-items-center rounded-md border border-line bg-card-2 text-muted hover:text-fg hover:border-line-strong">
             <X size={18} aria-hidden="true" />
           </button>
         )}
@@ -77,10 +77,10 @@ export function Modal({ open, onClose, title, icon, children, footer, size = 'md
 
 /** Big icon used at the top of state dialogs. tone: accent | warn | danger */
 export function StateIcon({ icon: I, tone = 'accent' }) {
-  const bg = { accent: 'bg-grad', warn: 'bg-[linear-gradient(135deg,#d97706,#fbbf24)]', danger: 'bg-[linear-gradient(135deg,#e5384f,#ff6b81)]' }[tone];
+  const bg = { accent: 'bg-accent', warn: 'bg-[linear-gradient(135deg,#d97706,#fbbf24)]', danger: 'bg-[linear-gradient(135deg,#e5384f,#ff6b81)]' }[tone];
   return (
-    <div className={cn('mx-auto mb-4 grid size-[76px] place-items-center rounded-[24px] text-white shadow-btn', bg)}>
-      <I size={34} aria-hidden="true" />
+    <div className={cn('mx-auto mb-4 grid size-16 place-items-center rounded-[18px] text-white shadow-btn', bg)}>
+      <I size={28} aria-hidden="true" />
     </div>
   );
 }

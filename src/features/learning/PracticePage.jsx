@@ -14,7 +14,7 @@ function Blank({ q, onDone }) {
   const ok = v.trim().toLowerCase() === q.answerText;
   return (
     <form onSubmit={(e) => { e.preventDefault(); setChecked(true); onDone(); }}>
-      <p className="mb-3 font-semibold">{q.prompt}</p>
+      <p className="mb-3 font-medium">{q.prompt}</p>
       <div className="flex flex-wrap gap-2"><label htmlFor={q.id} className="sr-only">Your answer</label><Input id={q.id} className="w-60" value={v} onChange={(e) => { setV(e.target.value); setChecked(false); }} /><Button type="submit" variant="ghost">Check</Button></div>
       {checked && <Banner tone={ok ? 'success' : 'danger'} className="mt-3">{ok ? q.explain : 'Not quite. Think of the A in ACID.'}</Banner>}
     </form>
@@ -55,7 +55,7 @@ export function PracticePage() {
                 };
               })}
             />
-            <aside className="flex flex-col gap-4 lg:sticky lg:top-[94px]">
+            <aside className="flex flex-col gap-4 lg:sticky lg:top-20">
               <Card><CardHead as="h3" title="Session" /><LabeledProgress label="Answered" valueText={`${answered.size} / ${set.length}`} value={answered.size / set.length} /><p className="m-0 text-[13px] text-muted">A failed sample question never lowers your rating.</p></Card>
               <Card><CardHead as="h3" title="Lesson" sub="Short concept lesson for this set." /><Button variant="soft" block to="/videos/access-modifiers"><Video size={15} aria-hidden="true" /> Access modifiers in 4 min</Button></Card>
             </aside>

@@ -39,7 +39,7 @@ export function RevisePage() {
                       <Table head={['Problem', 'Topic', 'Last result', 'Due', 'Interval', ['', 'right']]} caption="Revision queue">
                         {r.queue.map((x) => (
                           <tr key={x.problemId}>
-                            <td><Link className="font-semibold text-fg no-underline hover:underline" to={`/problems/${x.problemId}`}>{x.title}</Link></td>
+                            <td><Link className="font-medium text-fg no-underline hover:underline" to={`/problems/${x.problemId}`}>{x.title}</Link></td>
                             <td>{x.topic}</td><td>{x.last}</td>
                             <td><Tag tone={x.due === 'today' ? 'warn' : 'default'}>{x.due === 'today' ? 'Due today' : x.due}</Tag></td>
                             <td className="text-muted">{x.interval} days</td>
@@ -70,8 +70,8 @@ export function RevisePage() {
                             <div className="flex items-center justify-between gap-2"><b>{n.title}</b><Tag>{n.topic}</Tag></div>
                             <p className="mt-2 mb-0 text-[13px] text-muted">{n.text}</p>
                             <div className="mt-3 flex gap-4">
-                              <Link to={`/solve/${n.problemId}`} className="inline-flex items-center gap-1.5 text-[13px] font-semibold no-underline"><Pencil size={14} aria-hidden="true" /> Edit</Link>
-                              <Link to={`/problems/${n.problemId}`} className="inline-flex items-center gap-1.5 text-[13px] font-semibold no-underline"><Bookmark size={14} aria-hidden="true" /> Revisit</Link>
+                              <Link to={`/solve/${n.problemId}`} className="inline-flex items-center gap-1.5 text-[13px] font-medium no-underline"><Pencil size={14} aria-hidden="true" /> Edit</Link>
+                              <Link to={`/problems/${n.problemId}`} className="inline-flex items-center gap-1.5 text-[13px] font-medium no-underline"><Bookmark size={14} aria-hidden="true" /> Revisit</Link>
                             </div>
                           </Card>
                         ))}

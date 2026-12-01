@@ -9,24 +9,26 @@ export function SiteLayout({ footer = true }) {
   const { data: me } = useMe();
   return (
     <div className="min-h-screen">
-      <a href="#main" className="fixed -top-16 left-4 z-100 rounded-pill bg-accent px-4 py-2.5 font-semibold text-on-accent no-underline focus:top-3">Skip to content</a>
-      <header className="sticky top-3 z-30 mx-auto mt-3 flex h-[62px] w-[min(1180px,calc(100%-24px))] items-center gap-4 rounded-pill border border-line bg-topbar pr-2.5 pl-5 shadow-glow glass">
-        <Logo />
-        <nav aria-label="Primary" className="ml-auto flex gap-1 max-md:hidden">
-          {[['/#how', 'How it works'], ['/#scoring', 'Scoring'], ['/#modes', 'Modes'], ['/tracks', 'Tracks'], ['/rankings', 'Rankings']].map(([to, l]) => (
-            <Link key={to} to={to} className="rounded-pill px-3.5 py-2 text-sm font-medium text-fg no-underline hover:bg-fill">{l}</Link>
-          ))}
-        </nav>
-        <div className="ml-auto flex items-center gap-2 md:ml-0">
-          <ThemeToggle />
-          {me ? (
-            <Button size="sm" to="/today">Open app</Button>
-          ) : (
-            <>
-              <Button size="sm" variant="ghost" to="/auth?mode=login">Log in</Button>
-              <Button size="sm" to="/auth">Get started</Button>
-            </>
-          )}
+      <a href="#main" className="fixed -top-16 left-4 z-100 rounded-md bg-accent px-4 py-2.5 font-semibold text-on-accent no-underline focus:top-3">Skip to content</a>
+      <header className="sticky top-3 z-30 mx-auto mt-3 w-[min(1080px,calc(100%-24px))]">
+        <div className="flex h-[52px] items-center gap-4 rounded-pill border border-line-strong bg-topbar pr-1.5 pl-5 shadow-pop glass">
+          <Logo />
+          <nav aria-label="Primary" className="mx-auto flex gap-0.5 max-md:hidden">
+            {[['/#how', 'How it works'], ['/#scoring', 'Scoring'], ['/#modes', 'Modes'], ['/tracks', 'Tracks'], ['/rankings', 'Rankings']].map(([to, l]) => (
+              <Link key={to} to={to} className="rounded-pill px-3 py-1.5 text-[13.5px] text-muted no-underline transition hover:text-fg">{l}</Link>
+            ))}
+          </nav>
+          <div className="ml-auto flex items-center gap-1.5 md:ml-0">
+            <ThemeToggle />
+            {me ? (
+              <Button size="sm" to="/today" className="h-9 px-4">Open app</Button>
+            ) : (
+              <>
+                <Link to="/auth?mode=login" className="px-3 text-[13.5px] font-medium text-fg no-underline hover:opacity-80">Log in</Link>
+                <Button size="sm" to="/auth" className="h-9 px-4">Sign up</Button>
+              </>
+            )}
+          </div>
         </div>
       </header>
       <main id="main" tabIndex={-1} className="focus:outline-none">
@@ -41,25 +43,30 @@ export function SiteLayout({ footer = true }) {
 export function SiteFooter() {
   const col = (title, links) => (
     <div>
-      <h4 className="mb-2 text-[13px] text-fg">{title}</h4>
-      <ul className="m-0 list-none space-y-1 p-0">
-        {links.map(([to, l]) => <li key={to}><Link to={to} className="text-muted no-underline hover:text-fg">{l}</Link></li>)}
+      <h4 className="mb-4 text-[14px] font-medium text-fg">{title}</h4>
+      <ul className="m-0 list-none space-y-2.5 p-0">
+        {links.map(([to, l]) => <li key={to}><Link to={to} className="text-[14px] text-muted no-underline hover:text-fg">{l}</Link></li>)}
       </ul>
     </div>
   );
   return (
-    <footer className="mt-16 border-t border-line px-[8vw] pt-8 pb-12 text-[13px] text-muted">
-      <div className="grid gap-6 md:grid-cols-[2fr_1fr_1fr_1fr] max-md:grid-cols-2">
-        <div className="max-md:col-span-2">
-          <Logo />
-          <p className="mt-3 max-w-[320px]">Get better quietly. The right question, in the right amount, every day.</p>
-          <p className="text-xs">Company tracks are labelled “style of” and are built from public patterns. Calibr8 is not affiliated with any company.</p>
+    <footer className="mt-20 border-t border-line">
+      <div className="mx-auto max-w-[1200px] px-6 pt-16 pb-10 max-md:px-5">
+        <div className="grid gap-10 md:grid-cols-[1.6fr_1fr_1fr_1fr] max-md:grid-cols-2">
+          <div className="max-md:col-span-2">
+            <Logo />
+            <p className="mt-4 max-w-[300px] text-[14px] leading-relaxed text-muted">Placement prep that adapts to you. The right question, in the right amount, every day.</p>
+          </div>
+          {col('Practice', [['/today', 'Today'], ['/problems', 'Problems'], ['/library', 'Library'], ['/tracks', 'Tracks']])}
+          {col('Community', [['/rankings', 'Rankings'], ['/profile', 'Profiles'], ['/store', 'Store']])}
+          {col('Trust', [['/privacy', 'Privacy'], ['/terms', 'Terms'], ['/privacy#strict', 'Strict-mode data']])}
         </div>
-        {col('Product', [['/today', 'Today'], ['/problems', 'Problems'], ['/library', 'Library'], ['/tracks', 'Tracks']])}
-        {col('Community', [['/rankings', 'Rankings'], ['/profile', 'Profiles'], ['/store', 'Store']])}
-        {col('Trust', [['/privacy', 'Privacy'], ['/terms', 'Terms'], ['/privacy#strict', 'Strict-mode data']])}
+        <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 text-[13px] text-muted">
+          <span>© 2026 Calibr8. Money never buys rank.</span>
+          <span className="flex gap-5"><Link to="/terms" className="text-muted no-underline hover:text-fg">Terms</Link><Link to="/privacy" className="text-muted no-underline hover:text-fg">Privacy</Link></span>
+        </div>
+        <p className="mt-4 max-w-[720px] text-xs leading-relaxed text-subtle">All problems and explanations are original. Company tracks are labelled “style of” and are built from public patterns. Calibr8 is not affiliated with any company.</p>
       </div>
-      <p className="mt-6 text-xs">© 2026 Calibr8. Money never buys rank.</p>
     </footer>
   );
 }

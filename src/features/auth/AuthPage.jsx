@@ -92,7 +92,7 @@ function OtpDialog({ email, onClose }) {
               aria-label={`Digit ${i + 1}`}
               onChange={(e) => onChange(i, e.target.value)}
               onKeyDown={(e) => onKey(i, e)}
-              className="h-14 w-12 rounded-sm border border-line-strong bg-card-2 text-center font-mono text-[22px] font-bold focus:border-accent focus:ring-4 focus:ring-accent/20 focus:outline-none"
+              className="h-14 w-12 rounded-sm border border-line-strong bg-card-2 text-center font-mono text-[22px] font-medium focus:border-accent focus:ring-4 focus:ring-accent/20 focus:outline-none"
             />
           ))}
         </fieldset>

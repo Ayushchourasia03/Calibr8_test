@@ -9,9 +9,9 @@ import { Avatar, Banner, Button, Card, PageSkeleton, PageHeader, Segmented, Stat
 
 function Row({ r }) {
   return (
-    <tr className={cn(r.me && 'bg-fill-2 font-semibold [&>td:first-child]:shadow-[inset_3px_0_0_var(--accent)]')}>
+    <tr className={cn(r.me && 'bg-fill-2 font-medium [&>td:first-child]:shadow-[inset_3px_0_0_var(--accent)]')}>
       <td className="tabular-nums"><b>{fmt(r.rank)}</b></td>
-      <td><span className="flex items-center gap-2"><Avatar initials={r.initials} size={30} /><Link to={r.me ? '/profile' : '/u/demo'} className="font-semibold text-fg no-underline hover:underline">{r.name}</Link>{r.me && <Tag tone="accent">You</Tag>}</span></td>
+      <td><span className="flex items-center gap-2"><Avatar initials={r.initials} size={30} /><Link to={r.me ? '/profile' : '/u/demo'} className="font-medium text-fg no-underline hover:underline">{r.name}</Link>{r.me && <Tag tone="accent">You</Tag>}</span></td>
       <td><TierBadge tier={tierFor(r.rating).name} /></td>
       <td className="text-right tabular-nums">{fmt(r.rating)}</td>
       <td className="text-right tabular-nums">{fmt(r.score)}</td>

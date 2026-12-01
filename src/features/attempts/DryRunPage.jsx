@@ -25,14 +25,14 @@ function ArrayDrawing({ name, values, window: win, maxIdx, minIdx, current }) {
             <span
               key={i}
               className={cn(
-                'relative grid size-14 place-items-center rounded-[12px] border font-mono text-lg font-bold transition duration-300 max-sm:size-11 max-sm:text-[15px]',
+                'relative grid size-14 place-items-center rounded-[12px] border font-mono text-lg font-medium transition duration-300 max-sm:size-11 max-sm:text-[15px]',
                 inWin ? 'border-accent bg-fill-2' : 'border-line-strong bg-card-2',
                 future && 'opacity-35',
                 i === current && 'ring-3 ring-accent-2/45',
               )}
             >
-              {i === maxIdx && !future && <span className="absolute -top-4.5 font-sans text-[10px] font-bold tracking-wider text-danger">MAX</span>}
-              {i === minIdx && i !== maxIdx && !future && <span className="absolute -top-4.5 font-sans text-[10px] font-bold tracking-wider text-success">MIN</span>}
+              {i === maxIdx && !future && <span className="absolute -top-4.5 font-sans text-[10px] font-medium tracking-wider text-danger">MAX</span>}
+              {i === minIdx && i !== maxIdx && !future && <span className="absolute -top-4.5 font-sans text-[10px] font-medium tracking-wider text-success">MIN</span>}
               {v}
               <small className="absolute -bottom-5 font-mono text-[11px] font-medium text-subtle">[{i}]</small>
             </span>
@@ -79,7 +79,7 @@ function Viewer({ trace, code }) {
               <Card key={k} pad="sm">
                 <b className="text-[13px]">{label}</b>
                 <div className="mt-1.5 flex min-h-10 items-center gap-1 rounded-[10px] border border-dashed border-line-strong p-1.5">
-                  {s.deques[k].map((idx) => <span key={idx} className="rounded-[8px] bg-fill-2 px-2.5 py-1 font-mono text-[13px] font-semibold">{a[idx]}<sub className="text-subtle">@{idx}</sub></span>)}
+                  {s.deques[k].map((idx) => <span key={idx} className="rounded-[8px] bg-fill-2 px-2.5 py-1 font-mono text-[13px] font-medium">{a[idx]}<sub className="text-subtle">@{idx}</sub></span>)}
                 </div>
               </Card>
             ))}
@@ -91,8 +91,8 @@ function Viewer({ trace, code }) {
                 const changed = prev && prev.vars[k] !== v;
                 return (
                   <div key={k} className={cn('rounded-[12px] border px-3 py-2', changed ? 'border-accent bg-fill-2' : 'border-line bg-card-2')}>
-                    <div className="font-mono text-xs font-semibold text-muted">{k}</div>
-                    <div className="font-mono text-lg font-bold">{v}</div>
+                    <div className="font-mono text-xs font-medium text-muted">{k}</div>
+                    <div className="font-mono text-lg font-medium">{v}</div>
                   </div>
                 );
               })}

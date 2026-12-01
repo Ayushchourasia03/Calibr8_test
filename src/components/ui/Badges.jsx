@@ -4,25 +4,37 @@ import { cn } from '@/lib/utils';
 
 const tagTones = {
   default: 'bg-fill border-line text-muted',
-  accent: 'bg-fill-2 border-transparent text-accent-text',
-  easy: 'bg-easy/13 border-transparent text-easy',
-  medium: 'bg-medium/14 border-transparent text-medium',
-  hard: 'bg-hard/13 border-transparent text-hard',
-  strict: 'bg-danger-bg border-transparent text-danger',
-  ok: 'bg-success-bg border-transparent text-success',
-  warn: 'bg-warn-bg border-transparent text-warn',
-  solid: 'bg-grad border-0 text-white',
+  accent: 'bg-accent/10 border-accent/25 text-accent-text',
+  easy: 'bg-easy/10 border-easy/20 text-easy',
+  medium: 'bg-medium/10 border-medium/20 text-medium',
+  hard: 'bg-hard/10 border-hard/20 text-hard',
+  strict: 'bg-danger-bg border-danger/20 text-danger',
+  ok: 'bg-success-bg border-success/20 text-success',
+  warn: 'bg-warn-bg border-warn/20 text-warn',
+  solid: 'bg-fg border-0 text-bg',
 };
 
 export function Tag({ tone = 'default', className, children, ...rest }) {
   return (
-    <span className={cn('inline-flex h-6 items-center gap-1.5 whitespace-nowrap rounded-pill border px-2.5 text-xs font-semibold', tagTones[tone], className)} {...rest}>
+    <span className={cn('inline-flex h-6 items-center gap-1.5 whitespace-nowrap rounded-pill border px-2.5 text-xs font-medium', tagTones[tone], className)} {...rest}>
       {children}
     </span>
   );
 }
 
-export const DiffTag = ({ difficulty }) => <Tag tone={difficulty}>{LEVEL_LABEL[difficulty] ?? difficulty}</Tag>;
+const diffBars = { easy: 1, medium: 2, hard: 3 };
+/** Difficulty as signal bars + label (colour is never the only cue). */
+export function DiffTag({ difficulty, className }) {
+  const n = diffBars[difficulty] ?? 0;
+  return (
+    <span className={cn('inline-flex items-center gap-1.5 text-[13px] font-medium whitespace-nowrap text-fg', className)}>
+      <span className="inline-flex h-3 items-end gap-[2px]" aria-hidden="true">
+        {[5, 8, 11].map((h, i) => <i key={h} className={cn('w-[3px] rounded-[1px]', i < n ? `bg-${difficulty}` : 'bg-fill-2')} style={{ height: h }} />)}
+      </span>
+      {LEVEL_LABEL[difficulty] ?? difficulty}
+    </span>
+  );
+}
 
 const healthColor = { good: 'bg-good', better: 'bg-better', weak: 'bg-weak', none: 'bg-none' };
 /** Topic health: always colour + text label, never colour alone. */
@@ -45,7 +57,7 @@ export function HealthLegend({ className }) {
 
 export function TierBadge({ tier = 'Spark', className }) {
   return (
-    <span className={cn('inline-flex items-center gap-2 rounded-pill border border-line-strong bg-fill-2 py-1 pr-3 pl-1 text-[13px] font-bold', `tier-gem-${tier.toLowerCase()}`, className)}>
+    <span className={cn('inline-flex items-center gap-2 rounded-pill border border-line bg-fill py-0.5 pr-3 pl-0.5 text-[13px] font-medium', `tier-gem-${tier.toLowerCase()}`, className)}>
       <span className="grid size-6 rotate-45 place-items-center rounded-[8px] text-white" style={{ background: 'var(--tier-c)' }}>
         <Gem size={13} className="-rotate-45" aria-hidden="true" />
       </span>
@@ -77,7 +89,7 @@ export function Coin({ size = 18, className }) {
 export function Avatar({ initials, size = 40, className, style, ...rest }) {
   return (
     <span
-      className={cn('inline-grid shrink-0 place-items-center rounded-full border-2 border-card-solid bg-grad font-bold text-white no-underline ring-1 ring-line-strong', className)}
+      className={cn('inline-grid shrink-0 place-items-center rounded-full bg-accent/18 font-semibold text-accent-text no-underline ring-1 ring-accent/25', className)}
       style={{ width: size, height: size, fontSize: size * 0.36, ...style }}
       {...rest}
     >

@@ -25,7 +25,7 @@ export function ThemePreview({ id, className }) {
 }
 
 function Price({ coins, inr }) {
-  return <span className="inline-flex items-center gap-1.5 font-bold tabular-nums"><Coin />{fmt(coins)}{inr && <span className="text-[13px] font-medium text-muted">or ₹{inr}</span>}</span>;
+  return <span className="inline-flex items-center gap-1.5 font-medium tabular-nums"><Coin />{fmt(coins)}{inr && <span className="text-[13px] font-medium text-muted">or ₹{inr}</span>}</span>;
 }
 
 export function StorePage() {
@@ -57,7 +57,7 @@ export function StorePage() {
             </div>
             {previewSkin && (
               <Banner icon={Eye} className="mb-4">
-                Previewing <b>{s.themes.find((t) => t.id === previewSkin)?.name}</b> on this page. <button type="button" className="cursor-pointer font-semibold text-accent-text underline" onClick={() => setPreviewSkin(null)}>Stop preview</button>
+                Previewing <b>{s.themes.find((t) => t.id === previewSkin)?.name}</b> on this page. <button type="button" className="cursor-pointer font-medium text-accent-text underline" onClick={() => setPreviewSkin(null)}>Stop preview</button>
               </Banner>
             )}
             <Tabs
@@ -163,8 +163,8 @@ export function StorePage() {
                 <>
                   {buying.kind === 'theme' && <ThemePreview id={buying.id} className="mb-4 max-w-xs" />}
                   <dl className="grid grid-cols-[max-content_1fr] gap-x-5 gap-y-2 text-sm">
-                    <dt className="text-muted">Price</dt><dd className="m-0 font-semibold"><Coin /> {fmt(buying.coins)}</dd>
-                    <dt className="text-muted">Balance after</dt><dd className={cn('m-0 font-semibold', s.coins < buying.coins && 'text-danger')}>{s.coins >= buying.coins ? fmt(s.coins - buying.coins) : `Not enough coins (you have ${fmt(s.coins)})`}</dd>
+                    <dt className="text-muted">Price</dt><dd className="m-0 font-medium"><Coin /> {fmt(buying.coins)}</dd>
+                    <dt className="text-muted">Balance after</dt><dd className={cn('m-0 font-medium', s.coins < buying.coins && 'text-danger')}>{s.coins >= buying.coins ? fmt(s.coins - buying.coins) : `Not enough coins (you have ${fmt(s.coins)})`}</dd>
                   </dl>
                   {purchase.isError && <Banner tone="danger" className="mt-3">{purchase.error.message}</Banner>}
                   {s.coins < buying.coins && <p className="mt-3 text-[13px] text-muted">Earn more by solving{buying.inr ? `, or buy it for ₹${buying.inr} instead` : ''}.</p>}
