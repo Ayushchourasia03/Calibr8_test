@@ -40,32 +40,53 @@ export function SiteLayout({ footer = true }) {
   );
 }
 
+const FOOTER_COLUMNS = [
+  ['Topics', [
+    ['/library/arrays', 'Arrays'], ['/library/strings', 'Strings'], ['/library/hashing', 'Hashing'], ['/library/sliding-window', 'Sliding window'],
+    ['/library/dynamic-programming', 'Dynamic programming'], ['/library/trees', 'Trees'], ['/library/graphs', 'Graphs'], ['/library/sql', 'SQL'], ['/library', 'All topics'],
+  ]],
+  ['Company tracks', [
+    ['/tracks/service', 'Service-company style'], ['/tracks/mid-tier', 'Mid-tier product style'], ['/tracks/big-tech', 'Big-tech style'],
+    ['/tracks/top-tier', 'Top-tier style'], ['/tracks/service/assessment', 'Mock assessment'], ['/tracks', 'All tracks'],
+  ]],
+  ['Practice', [
+    ['/today', 'Daily question'], ['/problems', 'Problem set'], ['/sql/second-highest-salary', 'SQL practice'], ['/practice', 'Aptitude and CS quizzes'],
+    ['/algorithms', 'Algorithms library'], ['/videos/sliding-window', 'Concept videos'], ['/revise', 'Revision queue'],
+  ]],
+  ['Calibr8', [
+    ['/#how', 'How it works'], ['/#scoring', 'Scoring'], ['/#modes', 'Strict mode'], ['/rankings', 'Rankings'], ['/store', 'Store'],
+    ['/#faq', 'Frequently asked questions'], ['/privacy', 'Privacy policy'], ['/terms', 'Terms of use'], ['/privacy#strict', 'Strict-mode data'],
+  ]],
+];
+
 export function SiteFooter() {
-  const col = (title, links) => (
-    <div>
-      <h4 className="mb-4 text-[14px] font-medium text-fg">{title}</h4>
-      <ul className="m-0 list-none space-y-2.5 p-0">
-        {links.map(([to, l]) => <li key={to}><Link to={to} className="text-[14px] text-muted no-underline hover:text-fg">{l}</Link></li>)}
-      </ul>
-    </div>
-  );
   return (
-    <footer className="mt-20 border-t border-line">
+    <footer className="relative mt-20 border-t border-line bg-card">
       <div className="mx-auto max-w-[1200px] px-6 pt-16 pb-10 max-md:px-5">
-        <div className="grid gap-10 md:grid-cols-[1.6fr_1fr_1fr_1fr] max-md:grid-cols-2">
-          <div className="max-md:col-span-2">
+        <div className="mb-14 flex flex-wrap items-end justify-between gap-6 border-b border-line pb-10">
+          <div>
             <Logo />
-            <p className="mt-4 max-w-[300px] text-[14px] leading-relaxed text-muted">Placement prep that adapts to you. The right question, in the right amount, every day.</p>
+            <p className="mt-4 mb-0 max-w-[340px] text-[14px] leading-relaxed text-muted">Placement prep that adapts to you. The right question, in the right amount, every day.</p>
           </div>
-          {col('Practice', [['/today', 'Today'], ['/problems', 'Problems'], ['/library', 'Library'], ['/tracks', 'Tracks']])}
-          {col('Community', [['/rankings', 'Rankings'], ['/profile', 'Profiles'], ['/store', 'Store']])}
-          {col('Trust', [['/privacy', 'Privacy'], ['/terms', 'Terms'], ['/privacy#strict', 'Strict-mode data']])}
+          <Button to="/auth">Start practising free</Button>
         </div>
+        <nav aria-label="Footer" className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          {FOOTER_COLUMNS.map(([title, links]) => (
+            <div key={title}>
+              <h2 className="mb-5 text-[12px] font-semibold tracking-[0.08em] text-fg uppercase">{title}</h2>
+              <ul className="m-0 list-none space-y-3 p-0">
+                {links.map(([to, l]) => (
+                  <li key={to}><Link to={to} className="text-[14px] text-muted no-underline transition hover:text-fg">{l}</Link></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
         <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 text-[13px] text-muted">
           <span>© 2026 Calibr8. Money never buys rank.</span>
           <span className="flex gap-5"><Link to="/terms" className="text-muted no-underline hover:text-fg">Terms</Link><Link to="/privacy" className="text-muted no-underline hover:text-fg">Privacy</Link></span>
         </div>
-        <p className="mt-4 max-w-[720px] text-xs leading-relaxed text-subtle">All problems and explanations are original. Company tracks are labelled “style of” and are built from public patterns. Calibr8 is not affiliated with any company.</p>
+        <p className="mt-4 mb-0 max-w-[720px] text-xs leading-relaxed text-subtle">All problems and explanations are original. Company tracks are labelled “style of” and are built from public patterns. Calibr8 is not affiliated with any company.</p>
       </div>
     </footer>
   );

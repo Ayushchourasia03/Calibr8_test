@@ -6,6 +6,7 @@ import {
 import { LANGUAGES } from '@/config';
 import { Button, DiffTag, Icon, Tag } from '@/components/ui';
 import { cn } from '@/lib/utils';
+import { LandingBackground } from './LandingBackground';
 
 const TICKER = [['Grid3x3', 'Arrays'], ['Type', 'Strings'], ['Hash', 'Hashing'], ['Layers', 'Sliding window'], ['RefreshCw', 'Recursion'], ['Table2', 'Dynamic programming'], ['Network', 'Trees'], ['Share2', 'Graphs'], ['Database', 'SQL'], ['Puzzle', 'Aptitude'], ['Box', 'OOPs'], ['Cpu', 'Operating systems'], ['Globe', 'Networks'], ['BookOpen', 'Verbal']];
 
@@ -203,10 +204,11 @@ export function LandingPage() {
   }, [hash]);
 
   return (
-    <>
+    <div className="relative isolate">
+      <LandingBackground />
       {/* Hero */}
       <section aria-labelledby="hero-t" className="relative overflow-hidden">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[280px] h-[900px] bg-[radial-gradient(60%_50%_at_50%_45%,color-mix(in_srgb,var(--accent)_38%,transparent),transparent_70%)] opacity-80" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[360px] h-[800px] bg-[radial-gradient(55%_45%_at_50%_45%,color-mix(in_srgb,var(--accent)_30%,transparent),transparent_70%)] opacity-70" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[420px] h-[600px] bg-[radial-gradient(40%_40%_at_30%_50%,color-mix(in_srgb,var(--accent-3)_22%,transparent),transparent_70%),radial-gradient(40%_40%_at_75%_55%,color-mix(in_srgb,var(--accent)_25%,transparent),transparent_70%)] blur-2xl" />
         <div className="relative mx-auto max-w-[1200px] px-6 pt-24 text-center max-md:px-5 max-md:pt-14">
           <a href="#how" className="inline-flex animate-rise items-center gap-2.5 rounded-pill border border-line-strong bg-card/70 py-1 pr-3.5 pl-1 text-[13px] text-fg no-underline glass hover:bg-card-2">
@@ -353,10 +355,10 @@ export function LandingPage() {
       </Section>
 
       {/* FAQ */}
-      <Section>
+      <Section id="faq">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
           <div>
-            <h2 className="m-0 text-[clamp(32px,3.6vw,46px)] leading-[1.05] font-medium tracking-[-0.045em]">Questions,<br />answered</h2>
+            <h2 id="faq-t" className="m-0 text-[clamp(32px,3.6vw,46px)] leading-[1.05] font-medium tracking-[-0.045em]">Questions,<br />answered</h2>
             <p className="mt-4 max-w-[340px] text-[15px] text-muted">Two currencies keep it honest: score decides rank and is never spent. Coins buy cosmetics and help tools.</p>
           </div>
           <div className="border-t border-line">
@@ -385,6 +387,6 @@ export function LandingPage() {
           </div>
         </div>
       </Section>
-    </>
+    </div>
   );
 }
