@@ -17,7 +17,7 @@ function Walkthrough({ walk }) {
           const hit = mid && v === walk.target;
           return (
             <div key={j} style={{ height: 30 + v * 2.6 }}
-              className={cn('grid flex-1 items-end justify-items-center rounded-t-[8px] rounded-b-[4px] pb-1.5 font-mono text-xs font-medium transition-all duration-300',
+              className={cn('grid flex-1 items-end justify-items-center rounded-t-[8px] rounded-b-[4px] pb-1.5 font-mono text-xs font-bold transition-all duration-300',
                 gone ? 'bg-fill-2 text-muted opacity-25' : hit ? 'bg-success text-[#04140c]' : mid ? 'bg-accent-3 text-white ring-3 ring-accent-3/35' : j === s.lo || j === s.hi ? 'bg-accent text-white' : 'bg-fill-2 text-muted')}>
               {v}
             </div>
@@ -59,10 +59,10 @@ export function AlgorithmPage() {
                 <ul className="m-0 space-y-2.5 p-0">{a.mistakes.map((m) => <li key={m} className="flex gap-2.5"><X size={16} className="mt-0.5 shrink-0 text-danger" aria-hidden="true" /><span><RichText text={m} /></span></li>)}</ul>
               </Card>
             </div>
-            <aside className="flex flex-col gap-4 lg:sticky lg:top-20">
+            <aside className="flex flex-col gap-4 lg:sticky lg:top-[94px]">
               <Card>
                 <CardHead as="h3" title="Linked practice" />
-                <List>{a.practice.map(([id, n, d]) => <div key={id} className="flex w-full items-center gap-3"><Link className="grow font-medium" to={`/problems/${id}`}>{n}</Link><DiffTag difficulty={d} /></div>)}</List>
+                <List>{a.practice.map(([id, n, d]) => <div key={id} className="flex w-full items-center gap-3"><Link className="grow font-semibold" to={`/problems/${id}`}>{n}</Link><DiffTag difficulty={d} /></div>)}</List>
               </Card>
               <Card variant="feature"><CardHead as="h3" title="Concept video" sub="Why halving works, in 6 minutes." /><Button variant="soft" block to="/videos/binary-search"><Play size={15} aria-hidden="true" /> Watch</Button></Card>
             </aside>

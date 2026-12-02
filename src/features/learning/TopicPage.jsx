@@ -40,7 +40,7 @@ export function TopicPage() {
                 const d = i + 1;
                 const state = d < DAY ? 'done' : d === DAY ? 'current' : 'locked';
                 const cls = cn(
-                  'grid aspect-square place-items-center rounded-[12px] border font-mono text-[13px] font-medium no-underline',
+                  'grid aspect-square place-items-center rounded-[12px] border font-mono text-[13px] font-bold no-underline',
                   state === 'done' && 'border-0 bg-grad text-white shadow-btn',
                   state === 'current' && 'border-2 border-accent text-fg',
                   state === 'locked' && 'border-line bg-card-2 text-muted opacity-50',
@@ -62,18 +62,18 @@ export function TopicPage() {
             <SectionHead id="pl-t" title="Problems in this topic"><Link to={`/problems?topic=${encodeURIComponent(t.name)}`} className="inline-flex items-center gap-1">All <ChevronRight size={14} aria-hidden="true" /></Link></SectionHead>
             <Table head={[<span key="s" className="sr-only">Status</span>, 'Title', 'Difficulty', ['Points', 'right']]}>
               {list.map((p) => (
-                <tr key={p.id}><td className="w-10"><StatusIcon status={p.status} /></td><td><Link className="font-medium text-fg no-underline hover:underline" to={`/problems/${p.id}`}>{p.title}</Link></td><td><DiffTag difficulty={p.difficulty} /></td><td className="text-right">{p.points}</td></tr>
+                <tr key={p.id}><td className="w-10"><StatusIcon status={p.status} /></td><td><Link className="font-semibold text-fg no-underline hover:underline" to={`/problems/${p.id}`}>{p.title}</Link></td><td><DiffTag difficulty={p.difficulty} /></td><td className="text-right">{p.points}</td></tr>
               ))}
             </Table>
           </section>
         </div>
-        <aside className="flex flex-col gap-4 lg:sticky lg:top-20">
+        <aside className="flex flex-col gap-4 lg:sticky lg:top-[94px]">
           <Card>
             <CardHead as="h3" title="Concept chain" />
             <ol className="m-0 list-none p-0">
               {CHAIN.map(([name, state, eg], i) => (
                 <li key={name} className="relative m-0 flex gap-3.5 pb-4.5 before:absolute before:top-8 before:bottom-0 before:left-[15px] before:w-0.5 before:bg-line-strong last:before:hidden" aria-current={state === 'current' ? 'step' : undefined}>
-                  <span className={cn('z-1 grid size-8 shrink-0 place-items-center rounded-full text-[13px] font-medium', state === 'done' && 'bg-success text-[#04140c]', state === 'current' && 'bg-grad text-white shadow-btn', state === 'next' && 'border border-line-strong bg-card-2 text-muted')}>
+                  <span className={cn('z-1 grid size-8 shrink-0 place-items-center rounded-full text-[13px] font-bold', state === 'done' && 'bg-success text-[#04140c]', state === 'current' && 'bg-grad text-white shadow-btn', state === 'next' && 'border border-line-strong bg-card-2 text-muted')}>
                     {state === 'done' ? <Check size={14} aria-hidden="true" /> : i + 1}
                   </span>
                   <div><b>{name}</b><div className="text-[13px] text-muted">{eg}</div>{state === 'current' && <Button size="sm" className="mt-2" to="/problems/longest-calm-window">Continue</Button>}</div>

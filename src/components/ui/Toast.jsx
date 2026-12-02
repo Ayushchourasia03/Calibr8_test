@@ -19,7 +19,7 @@ export function ToastProvider({ children }) {
         {items.map((t) => {
           const C = I[t.tone] ?? Info;
           return (
-            <div key={t.id} className="pointer-events-auto flex max-w-sm animate-pop items-center gap-3 rounded-lg border border-line-strong bg-card-2 px-4 py-3 text-sm shadow-pop">
+            <div key={t.id} className="pointer-events-auto flex max-w-sm animate-pop items-center gap-3 rounded-md border border-line-strong bg-card-solid px-4 py-3 text-sm shadow-pop">
               <C size={18} aria-hidden="true" className={cn(t.tone === 'danger' ? 'text-danger' : t.tone === 'info' ? 'text-accent-text' : 'text-success')} />
               {t.message}
             </div>

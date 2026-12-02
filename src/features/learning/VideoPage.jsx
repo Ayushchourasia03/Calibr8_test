@@ -21,7 +21,7 @@ function Player({ v }) {
           </video>
         ) : (
           <div className="p-5 text-center">
-            <span className="text-xs font-medium tracking-[0.09em] text-[#bcd8ff] uppercase">Chapter {v.chapters.indexOf(chapter) + 1} of {v.chapters.length}</span>
+            <span className="text-xs font-bold tracking-[0.09em] text-[#bcd8ff] uppercase">Chapter {v.chapters.indexOf(chapter) + 1} of {v.chapters.length}</span>
             <h3 className="mt-1 text-[clamp(20px,3vw,34px)] tracking-tight">{chapter[0]}</h3>
             <p className="opacity-80">Placeholder: the founder's video streams here from a signed URL.</p>
           </div>
@@ -62,12 +62,12 @@ function Check_({ v, unlocked }) {
       <fieldset disabled={!unlocked || done} className={cn(!unlocked && 'opacity-60')}>
         {v.check.map((q, qi) => (
           <fieldset key={q.id} className="mb-5">
-            <legend className="mb-3 font-medium">{qi + 1}. {q.prompt}</legend>
+            <legend className="mb-3 font-semibold">{qi + 1}. {q.prompt}</legend>
             <div className="grid gap-2">
               {q.options.map((o, i) => (
                 <label key={o} className={cn('flex cursor-pointer items-center gap-3 rounded-md border px-4 py-3 has-focus-visible:outline-3 has-focus-visible:outline-accent-2', answers[q.id] === i ? 'border-accent bg-fill-2' : 'border-line-strong bg-card-2')}>
                   <input type="radio" name={q.id} className="sr-only" checked={answers[q.id] === i} onChange={() => setAnswers((a) => ({ ...a, [q.id]: i }))} />
-                  <span className="grid size-7 place-items-center rounded-[8px] bg-fill-2 font-mono text-xs font-medium text-accent-text">{String.fromCharCode(65 + i)}</span>{o}
+                  <span className="grid size-7 place-items-center rounded-[8px] bg-fill-2 font-mono text-xs font-bold text-accent-text">{String.fromCharCode(65 + i)}</span>{o}
                 </label>
               ))}
             </div>
@@ -91,7 +91,7 @@ function Chapters({ v, time }) {
           const state = time >= end ? 'done' : time >= t ? 'current' : 'next';
           return (
             <li key={name} className="m-0 flex items-center gap-3 border-b border-line py-2.5 last:border-b-0" aria-current={state === 'current' ? 'step' : undefined}>
-              <span className={cn('grid size-7 place-items-center rounded-full text-xs font-medium', state === 'done' ? 'bg-success text-[#04140c]' : state === 'current' ? 'bg-grad text-white' : 'border border-line-strong text-muted')}>{state === 'done' ? <Check size={13} aria-hidden="true" /> : i + 1}</span>
+              <span className={cn('grid size-7 place-items-center rounded-full text-xs font-bold', state === 'done' ? 'bg-success text-[#04140c]' : state === 'current' ? 'bg-grad text-white' : 'border border-line-strong text-muted')}>{state === 'done' ? <Check size={13} aria-hidden="true" /> : i + 1}</span>
               <span className="grow font-medium">{name}</span><span className="text-[13px] text-muted tabular-nums">{fmtTime(t)}</span>
             </li>
           );
@@ -111,10 +111,10 @@ export function VideoPage() {
           <PageHeader crumbs={[['Library', '/library'], ['Sliding window', '/library/sliding-window'], ['Video']]} title={v.title} lead="Concept video before the next idea in your chain. Made by the founder." />
           <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
             <div className="flex flex-col gap-4"><Player v={v} /></div>
-            <aside className="flex flex-col gap-4 lg:sticky lg:top-20">
+            <aside className="flex flex-col gap-4 lg:sticky lg:top-[94px]">
               <Card><CardHead as="h3" title="After this" />
-                <Link to="/problems/longest-calm-window" className="flex items-center gap-2 font-medium no-underline"><Code2 size={15} aria-hidden="true" /> Longest Calm Window</Link>
-                <Link to="/algorithms/sliding-window" className="mt-2 flex items-center gap-2 font-medium no-underline"><BookOpen size={15} aria-hidden="true" /> Pattern note</Link>
+                <Link to="/problems/longest-calm-window" className="flex items-center gap-2 font-semibold no-underline"><Code2 size={15} aria-hidden="true" /> Longest Calm Window</Link>
+                <Link to="/algorithms/sliding-window" className="mt-2 flex items-center gap-2 font-semibold no-underline"><BookOpen size={15} aria-hidden="true" /> Pattern note</Link>
               </Card>
             </aside>
           </div>

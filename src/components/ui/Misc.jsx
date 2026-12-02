@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils';
 
 export function Accordion({ summary, children, defaultOpen, className }) {
   return (
-    <details open={defaultOpen} className={cn('border-b border-line transition [&_summary]:px-0 [&>div]:px-0', className)}>
+    <details open={defaultOpen} className={cn('rounded-md border border-line bg-card transition open:border-line-strong [&+&]:mt-2', className)}>
       <summary className="details-chevron flex cursor-pointer list-none items-center gap-3 px-4.5 py-3.5 font-semibold">{summary}</summary>
       <div className="px-4.5 pb-4.5 text-muted [&_strong]:text-fg">{children}</div>
     </details>
@@ -66,11 +66,11 @@ export function PageHeader({ title, lead, actions, crumbs, eyebrow, className })
   return (
     <>
       {crumbs && <Breadcrumbs items={crumbs} />}
-      <div className={cn('mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-4', className)}>
+      <div className={cn('mb-6 flex flex-wrap items-end justify-between gap-4', className)}>
         <div className="min-w-0">
-          {eyebrow && <div className="mb-2.5 font-mono text-[12px] text-subtle">{eyebrow}</div>}
-          <h1 className="m-0 text-[clamp(30px,3.4vw,42px)] leading-[1.05] font-medium tracking-[-0.045em] text-fg">{title}</h1>
-          {lead && <p className="mt-2.5 mb-0 max-w-[620px] text-[15px] text-muted">{lead}</p>}
+          {eyebrow && <div className="mb-1.5 text-xs font-bold tracking-[0.09em] text-accent-text uppercase">{eyebrow}</div>}
+          <h1 className="m-0 text-[clamp(30px,4vw,44px)] tracking-[-0.035em] text-grad">{title}</h1>
+          {lead && <p className="mt-1 max-w-[640px] text-[17px] text-muted">{lead}</p>}
         </div>
         {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
       </div>
@@ -81,7 +81,7 @@ export function PageHeader({ title, lead, actions, crumbs, eyebrow, className })
 export function SectionHead({ title, children, id }) {
   return (
     <div className="mb-3 flex items-baseline justify-between gap-3">
-      <h2 id={id} className="m-0 text-[17px] font-medium">{title}</h2>
+      <h2 id={id} className="m-0 text-xl">{title}</h2>
       {children && <div className="text-[13px] font-semibold text-muted [&_a]:no-underline">{children}</div>}
     </div>
   );
@@ -105,7 +105,7 @@ export function Table({ head, children, caption, className, compact }) {
             {head.map((h, i) => {
               const [label, align] = Array.isArray(h) ? h : [h];
               return (
-                <th key={i} scope="col" className={cn('border-b border-line text-[12.5px] font-normal whitespace-nowrap text-subtle', compact ? 'px-3 py-2' : 'px-3.5 py-3', align === 'right' && 'text-right')}>
+                <th key={i} scope="col" className={cn('border-b border-line bg-fill text-xs font-bold tracking-[0.04em] whitespace-nowrap text-muted uppercase', compact ? 'px-3 py-2' : 'px-3.5 py-3', align === 'right' && 'text-right')}>
                   {label}
                 </th>
               );

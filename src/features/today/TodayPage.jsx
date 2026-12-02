@@ -22,10 +22,10 @@ function ConceptChain({ chain }) {
           {i > 0 && <span className="h-px w-4 bg-line-strong" aria-hidden="true" />}
           <span
             className={cn(
-              'inline-flex items-center gap-1.5 rounded-pill border px-3 py-1 text-[12.5px] font-medium',
-              c.state === 'done' && 'border-line text-muted [&>svg]:text-success',
-              c.state === 'current' && 'border-fg bg-fg text-bg',
-              c.state === 'next' && 'border-dashed border-line-strong text-subtle',
+              'inline-flex items-center gap-1.5 rounded-pill border px-3 py-1 text-[12.5px] font-semibold',
+              c.state === 'done' && 'border-success/40 bg-success-bg text-success',
+              c.state === 'current' && 'border-accent bg-fill-2 text-fg ring-3 ring-accent/18',
+              c.state === 'next' && 'border-line text-muted',
             )}
             aria-current={c.state === 'current' ? 'step' : undefined}
           >
@@ -41,12 +41,12 @@ function ConceptChain({ chain }) {
 function DailyCard({ daily }) {
   const r = daily.result;
   return (
-    <Card variant="feature" className="animate-rise p-7 max-sm:p-5" aria-labelledby="dq-t">
+    <Card variant="feature" className="animate-rise p-8 max-sm:p-6" aria-labelledby="dq-t">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Eyebrow icon={CalendarCheck} className="mb-0">Daily question</Eyebrow>
         {daily.done ? <Tag tone="ok"><Check size={13} aria-hidden="true" /> Done · Tier {r.tier} · {r.mode}</Tag> : <Tag tone="accent">About 70% success for you</Tag>}
       </div>
-      <h2 id="dq-t" className="mt-3 mb-0 text-[34px] leading-tight font-medium tracking-[-0.05em]">{daily.title}</h2>
+      <h2 id="dq-t" className="mt-2 text-[28px] tracking-[-0.03em]">{daily.title}</h2>
       <div className="mt-3 mb-5.5 flex flex-wrap items-center gap-4.5 text-sm text-muted">
         <span className="inline-flex items-center gap-1.5"><Layers size={15} aria-hidden="true" />{daily.topic}</span>
         <DiffTag difficulty={daily.difficulty} />
@@ -59,15 +59,15 @@ function DailyCard({ daily }) {
         )}
       </div>
       <ConceptChain chain={daily.chain} />
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-line bg-bg/50 p-4">
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line bg-card-2 p-4">
         {daily.done ? (
           <>
-            <div><b className="font-medium">Ready for a stretch?</b><p className="m-0 text-[13px] text-muted">Slightly above your level. Solving adds points; failing costs nothing at all.</p></div>
+            <div><b>Ready for a stretch?</b><p className="m-0 text-[13px] text-muted">Slightly above your level. Solving adds points; failing costs nothing at all.</p></div>
             <Button to={`/problems/${daily.stretch[0].problemId}`}><Zap size={16} aria-hidden="true" /> Take a stretch question</Button>
           </>
         ) : (
           <>
-            <div><b className="font-medium">Choose a mode and start</b><p className="m-0 text-[13px] text-muted">Relaxed for learning, strict for 1.5× points.</p></div>
+            <div><b>Choose a mode and start</b><p className="m-0 text-[13px] text-muted">Relaxed for learning, strict for 1.5× points.</p></div>
             <Button to={`/problems/${daily.problemId}`}>Open question</Button>
           </>
         )}
@@ -119,20 +119,13 @@ export function TodayPage() {
           <section aria-labelledby="st-t">
             <SectionHead id="st-t" title="Stretch chain"><span>Solve one and the next appears</span></SectionHead>
             <div className="grid gap-3 md:grid-cols-3">
-              {d.stretch.map((s) => {
-                const body = (
-                  <>
-                    <span className="grid size-8 shrink-0 place-items-center rounded-full border border-line-strong font-mono text-[13px] text-muted">{s.unlocked ? s.n : <Lock size={14} aria-label="Locked" />}</span>
-                    <div className="min-w-0 grow"><b className="block truncate font-medium">{s.unlocked ? s.title : 'Next in chain'}</b><span className="text-[13px] text-muted">{s.unlocked ? `${s.topic} · ${LEVEL_LABEL[s.difficulty]}` : `Appears after #${s.n - 1}`}</span></div>
-                    {s.unlocked && <ChevronRight size={16} className="shrink-0 text-subtle transition group-hover:translate-x-0.5 group-hover:text-fg" aria-hidden="true" />}
-                  </>
-                );
-                return s.unlocked ? (
-                  <Link key={s.n} to={`/problems/${s.problemId}`} className="group flex items-center gap-3 rounded-lg border border-line bg-card p-3.5 text-fg no-underline transition hover:border-line-strong hover:bg-card-2">{body}</Link>
-                ) : (
-                  <div key={s.n} className="flex items-center gap-3 rounded-lg border border-dashed border-line-strong p-3.5 opacity-60">{body}</div>
-                );
-              })}
+              {d.stretch.map((s) => (
+                <div key={s.n} className={cn('flex items-center gap-3 rounded-md border border-line bg-card-2 p-3', !s.unlocked && 'opacity-55')}>
+                  <span className="grid size-[30px] shrink-0 place-items-center rounded-full bg-fill-2 text-[13px] font-bold text-accent-text">{s.unlocked ? s.n : <Lock size={14} aria-label="Locked" />}</span>
+                  <div className="min-w-0 grow"><b className="block truncate">{s.unlocked ? s.title : 'Next in chain'}</b><span className="text-[13px] text-muted">{s.unlocked ? `${s.topic} · ${LEVEL_LABEL[s.difficulty]}` : `Appears after #${s.n - 1}`}</span></div>
+                  {s.unlocked && <Button size="sm" to={`/problems/${s.problemId}`}>Open</Button>}
+                </div>
+              ))}
             </div>
           </section>
 
@@ -148,27 +141,11 @@ export function TodayPage() {
               ))}
             </div>
           </section>
-
-          <section aria-labelledby="lv-t">
-            <SectionHead id="lv-t" title="Your levels"><button type="button" className="cursor-pointer text-[13px] font-medium text-accent-text hover:underline" onClick={() => setLevelsOpen(true)}>Edit levels</button></SectionHead>
-            <Card pad="none">
-              <ul className="m-0 grid list-none p-0 md:grid-cols-2">
-                {(topics.data ?? []).slice(0, 6).map((t) => (
-                  <li key={t.slug} className="flex items-center gap-3 border-b border-line px-5 py-3.5 md:odd:border-r md:[&:nth-last-child(-n+2)]:border-b-0 max-md:last:border-b-0">
-                    <span className="grow font-medium">{t.name}</span>
-                    <Status health={t.health} />
-                    <Tag tone={t.level}>{LEVEL_LABEL[t.level]}</Tag>
-                  </li>
-                ))}
-              </ul>
-              <HealthLegend className="border-t border-line bg-card-2 px-5 py-3" />
-            </Card>
-          </section>
         </div>
 
-        <aside className="flex flex-col gap-4 lg:sticky lg:top-20" aria-label="Your progress">
+        <aside className="flex flex-col gap-4 lg:sticky lg:top-[94px]" aria-label="Your progress">
           <Card>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-5">
+            <div className="grid grid-cols-2 gap-3">
               <Stat label="Score" value={fmt(me.score)} delta={`+${me.scoreWeek} this week`} />
               <Stat label="Ideas learned" value={me.ideasLearned} delta="+4 this week" />
               <Stat label="Verified solves" value={me.verifiedSolves} />
@@ -187,6 +164,19 @@ export function TodayPage() {
               ))}
             </List>
             <Banner className="mt-3"><span className="text-[13px]">Most common failure: <b>time limit exceeded</b> (6 of last 14). Try the <Link to="/algorithms/sliding-window">sliding window</Link> pattern note.</span></Banner>
+          </Card>
+          <Card>
+            <CardHead as="h3" title="Your levels"><button type="button" className="cursor-pointer text-[13px] text-accent-text underline" onClick={() => setLevelsOpen(true)}>Edit</button></CardHead>
+            <List>
+              {(topics.data ?? []).slice(0, 6).map((t) => (
+                <Fragment key={t.slug}>
+                  <span className="grow">{t.name}</span>
+                  <Status health={t.health} />
+                  <Tag tone={t.level}>{LEVEL_LABEL[t.level]}</Tag>
+                </Fragment>
+              ))}
+            </List>
+            <HealthLegend className="mt-3" />
           </Card>
           <Card variant="feature">
             <div className="flex items-center gap-3"><IconBox grad><Video size={18} aria-hidden="true" /></IconBox><div><b>Up next: {d.nextVideo.title}</b><p className="m-0 text-[13px] text-muted">{d.nextVideo.minutes}-minute concept video before your next idea.</p></div></div>

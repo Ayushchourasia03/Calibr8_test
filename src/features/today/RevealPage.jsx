@@ -23,7 +23,7 @@ export function RevealPage() {
           ))}
         </div>
         <div className="relative max-w-[760px]">
-          <div className="text-xs font-medium tracking-[0.09em] text-accent-text uppercase">Calibration complete · {me.calibrationDay} days</div>
+          <div className="text-xs font-bold tracking-[0.09em] text-accent-text uppercase">Calibration complete · {me.calibrationDay} days</div>
           <div className={`tier-gem-${tier.toLowerCase()} mx-auto mt-14 mb-12 grid size-40 rotate-45 animate-reveal place-items-center rounded-[46px]`} style={{ background: 'var(--tier-c)' }} aria-hidden="true">
             <Gem size={72} className="-rotate-45 text-white" />
           </div>

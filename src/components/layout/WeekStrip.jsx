@@ -10,16 +10,16 @@ export function WeekStrip() {
       {week.map((d) => {
         const label = d.state === 'freeze' ? 'streak freeze used' : d.state === 'done' ? 'done' : 'not done yet';
         return (
-          <div key={d.day} className={cn('flex flex-col items-center gap-1.5 text-xs text-muted', d.today && 'font-semibold text-fg')}>
+          <div key={d.day} className={cn('flex flex-col items-center gap-1.5 text-xs text-muted', d.today && 'font-bold text-fg')}>
             <span
               aria-label={`${d.day}${d.today ? ' (today)' : ''}: ${label}`}
               role="img"
               className={cn(
-                'grid size-9 place-items-center rounded-[10px]',
-                d.state === 'done' && 'bg-fg text-bg',
+                'grid size-[38px] place-items-center rounded-[12px]',
+                d.state === 'done' && 'bg-grad text-white shadow-btn',
                 d.state === 'freeze' && 'border border-sky-400 bg-sky-400/20 text-sky-400',
                 d.state === 'todo' && 'border border-dashed border-line-strong',
-                d.today && 'ring-2 ring-accent ring-offset-2 ring-offset-card',
+                d.today && 'ring-2 ring-accent ring-offset-2 ring-offset-card-solid',
               )}
             >
               {d.state === 'done' && <Check size={15} aria-hidden="true" />}

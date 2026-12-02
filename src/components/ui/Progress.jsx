@@ -1,7 +1,7 @@
 import { TIERS } from '@/config';
 import { cn } from '@/lib/utils';
 
-const fills = { accent: 'bg-accent', good: 'bg-good', better: 'bg-better', weak: 'bg-weak', none: 'bg-none' };
+const fills = { accent: 'bg-grad', good: 'bg-good', better: 'bg-better', weak: 'bg-weak', none: 'bg-none' };
 
 /** value 0..1. `mark` draws a threshold line (e.g. 0.7 for track readiness). */
 export function ProgressBar({ value, mark, tone = 'accent', size = 'md', label, className }) {
@@ -60,13 +60,13 @@ export function TierTrack({ current, progress }) {
         {TIERS.map((t, i) => (
           <span
             key={t.name}
-            className={cn('h-1.5 rounded-full', i < idx ? 'bg-accent' : i > idx && 'bg-fill-2')}
+            className={cn('h-2 rounded-full', i < idx ? 'bg-grad' : i > idx && 'bg-fill-2')}
             style={i === idx ? { background: `linear-gradient(90deg, var(--accent) ${progress * 100}%, var(--fill-2) 0)` } : undefined}
           />
         ))}
       </div>
       <div className="mt-1.5 grid grid-cols-6 gap-1 text-[11px] text-muted">
-        {TIERS.map((t, i) => <span key={t.name} className={cn(i === idx && 'font-semibold text-fg')}>{t.name}</span>)}
+        {TIERS.map((t, i) => <span key={t.name} className={cn(i === idx && 'font-bold text-fg')}>{t.name}</span>)}
       </div>
     </div>
   );
@@ -78,7 +78,7 @@ export function TierLadder({ rungs }) {
   return (
     <div className="grid gap-2.5">
       {rungs.map((r) => (
-        <div key={r.tier} className={cn('grid grid-cols-[124px_1fr_56px] items-center gap-3.5 rounded-md border px-3.5 py-3 sm:grid-cols-[132px_1fr_64px]', r.reached ? 'border-line-strong bg-card-2' : 'border-line bg-card opacity-60')}>
+        <div key={r.tier} className={cn('grid grid-cols-[124px_1fr_56px] items-center gap-3.5 rounded-md border px-3.5 py-3 sm:grid-cols-[132px_1fr_64px]', r.reached ? 'border-success/50 bg-success-bg' : 'border-line bg-card-2 opacity-70')}>
           <span className="text-[13px]"><b>Tier {r.tier}</b>{r.note && <><br /><span className="text-muted">{r.note}</span></>}</span>
           <ProgressBar value={share[r.tier]} label={`Tier ${r.tier}`} />
           <b className="text-right tabular-nums">{r.points}</b>

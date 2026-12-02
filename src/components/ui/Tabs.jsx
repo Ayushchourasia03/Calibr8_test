@@ -32,7 +32,7 @@ export function Tabs({ tabs, value, onChange, variant = 'pill', className, panel
         onKeyDown={onKey}
         className={cn(
           'flex max-w-full flex-wrap gap-1',
-          variant === 'pill' ? 'w-fit rounded-pill border border-line bg-card p-0.5' : 'w-full border-b border-line',
+          variant === 'pill' ? 'w-fit rounded-pill border border-line bg-fill p-1' : 'w-full border-b border-line',
         )}
       >
         {tabs.map((t, i) => {
@@ -49,10 +49,10 @@ export function Tabs({ tabs, value, onChange, variant = 'pill', className, panel
               tabIndex={on ? 0 : -1}
               onClick={() => onChange(t.id)}
               className={cn(
-                'inline-flex cursor-pointer items-center gap-1.5 text-[13.5px] font-medium whitespace-nowrap transition',
+                'inline-flex cursor-pointer items-center gap-1.5 text-[13.5px] font-semibold whitespace-nowrap transition',
                 variant === 'pill'
-                  ? cn('h-8 rounded-pill px-3.5', on ? 'bg-fg text-bg' : 'text-muted hover:text-fg')
-                  : cn('-mb-px h-11 border-b-2 px-3.5', on ? 'border-fg text-fg' : 'border-transparent text-muted hover:text-fg'),
+                  ? cn('h-[34px] rounded-pill px-3.5', on ? 'bg-card-solid text-fg shadow-[0_2px_10px_-4px_rgba(0,0,0,.5)] ring-1 ring-line-strong' : 'text-muted hover:text-fg')
+                  : cn('-mb-px h-11 border-b-2 px-3.5', on ? 'border-accent text-fg' : 'border-transparent text-muted hover:text-fg'),
               )}
             >
               {I && <I size={15} aria-hidden="true" />}

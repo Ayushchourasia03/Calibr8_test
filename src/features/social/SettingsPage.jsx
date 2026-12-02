@@ -38,7 +38,7 @@ export function SettingsPage() {
     <>
       <PageHeader crumbs={[['Profile', '/profile'], ['Settings']]} title="Settings" />
       <div className="grid items-start gap-4 lg:grid-cols-[260px_minmax(0,1fr)]">
-        <Card as="nav" pad="sm" aria-label="Settings sections" className="lg:sticky lg:top-20">
+        <Card as="nav" pad="sm" aria-label="Settings sections" className="lg:sticky lg:top-[94px]">
           <ul className="m-0 list-none p-0">{nav.map(([id, I, l]) => <li key={id} className="m-0"><a href={`#${id}`} className="flex items-center gap-2.5 rounded-sm px-3 py-2.5 text-sm font-medium text-fg no-underline hover:bg-fill"><I size={16} aria-hidden="true" />{l}</a></li>)}</ul>
         </Card>
         <div className="flex flex-col gap-4">

@@ -206,11 +206,11 @@ export function SolvePage() {
       </div>
       <Modal open={shortcuts} onClose={() => setShortcuts(false)} title="Keyboard shortcuts" size="sm">
         <dl className="grid grid-cols-[max-content_1fr] gap-x-5 gap-y-2 text-sm">
-          {[["Ctrl '", 'Run sample'], ['Ctrl Enter', 'Submit'], ['Alt H', 'Open hints'], ['/', 'Search'], ['Esc', 'Close dialog']].map(([k, v]) => <Fragment key={k}><dt><Kbd>{k}</Kbd></dt><dd className="m-0 font-medium">{v}</dd></Fragment>)}
+          {[["Ctrl '", 'Run sample'], ['Ctrl Enter', 'Submit'], ['Alt H', 'Open hints'], ['/', 'Search'], ['Esc', 'Close dialog']].map(([k, v]) => <Fragment key={k}><dt><Kbd>{k}</Kbd></dt><dd className="m-0 font-semibold">{v}</dd></Fragment>)}
         </dl>
       </Modal>
     </>
   );
 }
 
-const Label = ({ children }) => <span className="font-sans text-xs font-medium tracking-[0.05em] text-muted uppercase">{children}</span>;
+const Label = ({ children }) => <span className="font-sans text-xs font-semibold tracking-[0.05em] text-muted uppercase">{children}</span>;

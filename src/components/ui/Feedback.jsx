@@ -13,7 +13,7 @@ export function Banner({ tone = 'info', icon, children, className, role }) {
   const [box, ic, Def] = tones[tone];
   const I = icon ?? Def;
   return (
-    <div role={role ?? (tone === 'danger' ? 'alert' : undefined)} className={cn('flex items-start gap-3 rounded-lg border px-4 py-3 text-sm', box, className)}>
+    <div role={role ?? (tone === 'danger' ? 'alert' : undefined)} className={cn('flex items-start gap-3 rounded-md border px-4 py-3 text-sm', box, className)}>
       <I size={17} aria-hidden="true" className={cn('mt-0.5 shrink-0', ic)} />
       <div className="min-w-0">{children}</div>
     </div>

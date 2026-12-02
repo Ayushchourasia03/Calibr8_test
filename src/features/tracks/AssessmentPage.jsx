@@ -26,18 +26,18 @@ export function AssessmentPage() {
   const res = submit.data;
 
   return (
-    <FocusLayout bar={<><Logo compact /><Tag tone="accent">Simulated assessment</Tag><span className="text-[13px] text-muted max-md:hidden">Service-company style</span><span className="grow" /><span className="text-[13px] text-muted max-md:hidden">Section 1 of {a.sections.length} · {a.sections[0][0]}</span><span className={cn('font-mono text-lg font-medium tabular-nums', left < 300 && 'text-danger')} aria-label="Time left" role="timer">{duration(left)}</span><ThemeToggle /><Button size="sm" onClick={() => setConfirm(true)}>Finish</Button></>}>
+    <FocusLayout bar={<><Logo compact /><Tag tone="accent">Simulated assessment</Tag><span className="text-[13px] text-muted max-md:hidden">Service-company style</span><span className="grow" /><span className="text-[13px] text-muted max-md:hidden">Section 1 of {a.sections.length} · {a.sections[0][0]}</span><span className={cn('font-mono text-lg font-bold tabular-nums', left < 300 && 'text-danger')} aria-label="Time left" role="timer">{duration(left)}</span><ThemeToggle /><Button size="sm" onClick={() => setConfirm(true)}>Finish</Button></>}>
       <div className="mx-auto grid max-w-[1240px] items-start gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
         <Card>
           <div className="mb-3 flex items-center justify-between"><Eyebrow className="mb-0">Question {i + 1} of {a.questions.length}</Eyebrow>
             <Button size="sm" variant="link" aria-pressed={flags.has(i)} onClick={() => setFlags((s) => { const n = new Set(s); n.has(i) ? n.delete(i) : n.add(i); return n; })}><Flag size={14} aria-hidden="true" /> {flags.has(i) ? 'Unflag' : 'Flag for review'}</Button></div>
           <fieldset>
-            <legend className="mb-4 text-[17px] font-medium">{cur.prompt}</legend>
+            <legend className="mb-4 text-[17px] font-semibold">{cur.prompt}</legend>
             <div className="grid gap-2">
               {cur.options.map((o, k) => (
                 <label key={o} className={cn('flex cursor-pointer items-center gap-3 rounded-md border px-4 py-3 has-focus-visible:outline-3 has-focus-visible:outline-accent-2', answers[cur.id] === k ? 'border-accent bg-fill-2' : 'border-line-strong bg-card-2 hover:border-accent')}>
                   <input type="radio" name={cur.id} className="sr-only" checked={answers[cur.id] === k} onChange={() => setAnswers((x) => ({ ...x, [cur.id]: k }))} />
-                  <span className="grid size-7 place-items-center rounded-[8px] bg-fill-2 font-mono text-xs font-medium text-accent-text">{String.fromCharCode(65 + k)}</span>{o}
+                  <span className="grid size-7 place-items-center rounded-[8px] bg-fill-2 font-mono text-xs font-bold text-accent-text">{String.fromCharCode(65 + k)}</span>{o}
                 </label>
               ))}
             </div>
@@ -54,7 +54,7 @@ export function AssessmentPage() {
             <div className="grid grid-cols-5 gap-1.5">
               {a.questions.map((qq, k) => (
                 <button key={qq.id} type="button" onClick={() => setI(k)} aria-current={k === i ? 'true' : undefined} aria-label={`Question ${k + 1}${answers[qq.id] != null ? ', answered' : ''}${flags.has(k) ? ', flagged' : ''}`}
-                  className={cn('grid aspect-square cursor-pointer place-items-center rounded-[10px] border font-mono text-[13px] font-medium', k === i ? 'border-0 bg-grad text-white' : flags.has(k) ? 'border-warn text-warn' : answers[qq.id] != null ? 'border-transparent bg-fill-2 text-accent-text' : 'border-line bg-card-2 text-muted')}>
+                  className={cn('grid aspect-square cursor-pointer place-items-center rounded-[10px] border font-mono text-[13px] font-bold', k === i ? 'border-0 bg-grad text-white' : flags.has(k) ? 'border-warn text-warn' : answers[qq.id] != null ? 'border-transparent bg-fill-2 text-accent-text' : 'border-line bg-card-2 text-muted')}>
                   {k + 1}
                 </button>
               ))}

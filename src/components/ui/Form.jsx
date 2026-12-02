@@ -3,8 +3,8 @@ import { AlertTriangle, Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export const inputCls =
-  'w-full min-h-[38px] rounded-md border border-line-strong bg-card px-3 py-2 text-fg placeholder:text-subtle transition ' +
-  'hover:border-fg/25 focus:border-fg/40 focus:outline-none focus:ring-3 focus:ring-fg/8 aria-invalid:border-danger';
+  'w-full min-h-[42px] rounded-sm border border-line-strong bg-card-2 px-3 py-2.5 text-fg placeholder:text-subtle transition ' +
+  'hover:border-accent focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/20 aria-invalid:border-danger';
 
 /** Label + control + hint + error. Wire RHF with {...register('name')}. */
 export function Field({ label, hint, error, children, className, id: idProp }) {
@@ -57,7 +57,7 @@ export function Toggle({ label, checked, onChange, srOnlyLabel, className, ...re
   return (
     <label className={cn('inline-flex cursor-pointer items-center gap-2.5 font-medium', className)}>
       <input type="checkbox" role="switch" className="peer sr-only" checked={checked} onChange={(e) => onChange?.(e.target.checked)} {...rest} />
-      <span className="relative h-[26px] w-11 shrink-0 rounded-[13px] border border-line-strong bg-fill-2 transition peer-checked:border-fg peer-checked:bg-fg peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-accent-2 after:absolute after:top-[3px] after:left-[3px] after:size-[18px] after:rounded-full after:bg-fg after:transition after:duration-300 after:ease-pop peer-checked:after:translate-x-[18px] peer-checked:after:bg-bg" />
+      <span className="relative h-[26px] w-11 shrink-0 rounded-[13px] border border-line-strong bg-fill-2 transition peer-checked:border-accent peer-checked:bg-accent peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-accent-2 after:absolute after:top-[3px] after:left-[3px] after:size-[18px] after:rounded-full after:bg-fg after:transition after:duration-300 after:ease-pop peer-checked:after:translate-x-[18px] peer-checked:after:bg-white" />
       <span className={srOnlyLabel ? 'sr-only' : undefined}>{label}</span>
     </label>
   );
@@ -68,7 +68,7 @@ const levelOn = { easy: 'bg-easy text-[#04140c]', medium: 'bg-medium text-[#1d13
 export function Segmented({ label, value, onChange, options, name, tone, className, size = 'md' }) {
   const auto = useId();
   return (
-    <fieldset className={cn('inline-flex gap-0.5 rounded-pill border border-line bg-card p-0.5', className)}>
+    <fieldset className={cn('inline-flex gap-0.5 rounded-pill border border-line bg-fill p-1', className)}>
       <legend className="sr-only">{label}</legend>
       {options.map((o) => {
         const on = o.value === value;
@@ -76,9 +76,9 @@ export function Segmented({ label, value, onChange, options, name, tone, classNa
           <label
             key={o.value}
             className={cn(
-              'inline-flex cursor-pointer items-center gap-1.5 rounded-pill font-medium whitespace-nowrap transition has-focus-visible:outline-3 has-focus-visible:outline-accent-2',
+              'inline-flex cursor-pointer items-center gap-1.5 rounded-pill font-semibold whitespace-nowrap transition has-focus-visible:outline-3 has-focus-visible:outline-accent-2',
               size === 'sm' ? 'h-7 px-2.5 text-xs' : 'h-8 px-3.5 text-[13px]',
-              on ? (tone === 'level' ? levelOn[o.value] : 'bg-fg text-bg') : 'text-muted hover:text-fg',
+              on ? (tone === 'level' ? levelOn[o.value] : 'bg-card-solid text-fg shadow-[0_2px_10px_-4px_rgba(0,0,0,.5)] ring-1 ring-line-strong') : 'text-muted hover:text-fg',
             )}
           >
             <input type="radio" className="sr-only" name={name ?? auto} value={o.value} checked={on} onChange={() => onChange(o.value)} />
@@ -95,8 +95,8 @@ export function Chip({ checked, onChange, children, disabled }) {
   return (
     <label
       className={cn(
-        'inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-pill border px-3.5 py-1.5 text-sm font-medium transition select-none has-focus-visible:outline-3 has-focus-visible:outline-accent-2',
-        checked ? 'border-fg/40 bg-fill-2' : 'border-line-strong bg-card hover:bg-card-2',
+        'inline-flex min-h-[38px] cursor-pointer items-center gap-2 rounded-pill border px-3.5 py-1.5 text-sm font-medium transition select-none has-focus-visible:outline-3 has-focus-visible:outline-accent-2',
+        checked ? 'border-accent bg-fill-2 ring-1 ring-accent' : 'border-line-strong bg-card-2 hover:border-accent',
         disabled && 'cursor-default opacity-50',
       )}
     >
@@ -112,8 +112,8 @@ export function OptionCard({ name, value, checked, onChange, children, className
   return (
     <label
       className={cn(
-        'flex h-full cursor-pointer flex-col gap-1.5 rounded-lg border bg-card p-6 transition hover:border-accent/60 has-focus-visible:outline-3 has-focus-visible:outline-accent-2',
-        checked ? 'border-accent/60 bg-accent/8 ring-1 ring-accent/40' : 'border-line',
+        'flex h-full cursor-pointer flex-col gap-1.5 rounded-lg border bg-card p-6 transition hover:-translate-y-0.5 hover:border-accent has-focus-visible:outline-3 has-focus-visible:outline-accent-2',
+        checked ? 'border-accent bg-grad-soft shadow-glow ring-1 ring-accent' : 'border-line-strong',
         className,
       )}
     >

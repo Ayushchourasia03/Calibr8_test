@@ -15,10 +15,10 @@ export function TrackDetailsModal({ track, onClose }) {
       footer={<><Button variant="ghost" onClick={onClose}>Close</Button><Button to={open ? `/tracks/${track.id}` : '/today'} onClick={onClose}>{open ? 'Open track' : 'Improve readiness'}</Button></>}>
       <p className="text-muted">{track.blurb}</p>
       <dl className="mt-4 grid grid-cols-[max-content_1fr] gap-x-5 gap-y-2 text-sm">
-        <dt className="text-muted">Test format</dt><dd className="m-0 font-medium">{track.format}</dd>
-        <dt className="text-muted">Time limit</dt><dd className="m-0 font-medium">{track.time}</dd>
-        <dt className="text-muted">Ends with</dt><dd className="m-0 font-medium">A simulated assessment with mixed sections</dd>
-        <dt className="text-muted">Your readiness</dt><dd className="m-0 font-medium">{Math.round(track.readiness * 100)}% {open ? '(open)' : `(opens at ${TRACKS.openAt * 100}%)`}</dd>
+        <dt className="text-muted">Test format</dt><dd className="m-0 font-semibold">{track.format}</dd>
+        <dt className="text-muted">Time limit</dt><dd className="m-0 font-semibold">{track.time}</dd>
+        <dt className="text-muted">Ends with</dt><dd className="m-0 font-semibold">A simulated assessment with mixed sections</dd>
+        <dt className="text-muted">Your readiness</dt><dd className="m-0 font-semibold">{Math.round(track.readiness * 100)}% {open ? '(open)' : `(opens at ${TRACKS.openAt * 100}%)`}</dd>
       </dl>
       {detail.data && (
         <>
