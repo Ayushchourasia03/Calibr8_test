@@ -28,7 +28,7 @@ const healthColor = { good: 'bg-good', better: 'bg-better', weak: 'bg-weak', non
 /** Topic health: always colour + text label, never colour alone. */
 export function Status({ health, label, className }) {
   return (
-    <span className={cn('inline-flex items-center gap-2 text-[12.5px] font-semibold text-muted', className)}>
+    <span className={cn('inline-flex items-center gap-2 whitespace-nowrap text-[12.5px] font-semibold text-muted', className)}>
       <span className={cn('size-[9px] shrink-0 rounded-full', healthColor[health])} style={{ boxShadow: `0 0 0 3px color-mix(in srgb, var(--${health}) 22%, transparent)` }} aria-hidden="true" />
       {label ?? HEALTH_LABEL[health]}
     </span>

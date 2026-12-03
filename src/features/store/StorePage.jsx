@@ -67,14 +67,15 @@ export function StorePage() {
               tabs={[
                 {
                   id: 'themes', label: 'Themes', icon: Sparkles, content: (
-                    <div className="grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(240px,1fr))]">
+                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                       {s.themes.map((t) => {
                         const equipped = skin === t.id;
                         return (
-                          <Card key={t.id} pad="sm">
+                          <Card key={t.id} pad="sm" className="flex flex-col">
                             <ThemePreview id={t.id} />
-                            <div className="mt-3 flex items-start justify-between gap-2"><div><b>{t.name}</b><div className="text-[13px] text-muted">{t.note}</div></div>{t.owned ? <Tag tone="ok"><Check size={12} aria-hidden="true" /> Owned</Tag> : <Price coins={t.coins} inr={t.inr} />}</div>
-                            <div className="mt-3 flex gap-2">
+                            <div className="mt-3 flex items-start justify-between gap-2"><div><b>{t.name}</b><div className="text-[13px] text-muted">{t.note}</div></div>{t.owned && <Tag tone="ok"><Check size={12} aria-hidden="true" /> Owned</Tag>}</div>
+                            <div className="mt-auto flex flex-wrap items-center gap-2 pt-4">
+                              {!t.owned && <span className="mr-auto"><Price coins={t.coins} inr={t.inr} /></span>}
                               {equipped ? <Tag tone="accent">Equipped</Tag> : t.owned ? <Button size="sm" onClick={() => setSkin(t.id)}>Equip</Button> : (
                                 <>
                                   <Button size="sm" variant="ghost" aria-pressed={previewSkin === t.id} onClick={() => setPreviewSkin(previewSkin === t.id ? null : t.id)}><Eye size={14} aria-hidden="true" /> {previewSkin === t.id ? 'Previewing' : 'Preview'}</Button>
@@ -85,7 +86,7 @@ export function StorePage() {
                           </Card>
                         );
                       })}
-                      <Card pad="sm" className="opacity-75"><ThemePreview id="city" /><div className="mt-3 flex items-start justify-between"><div><b>Calibr8 City</b><div className="text-[13px] text-muted">Districts grow with your solves</div></div><Tag>Later</Tag></div></Card>
+                      <Card pad="sm" className="flex items-center gap-5 border-dashed opacity-80 lg:col-span-2 max-sm:flex-col max-sm:items-stretch"><div className="w-full shrink-0 sm:w-[240px]"><ThemePreview id="city" /></div><div className="grow"><Tag>Coming later</Tag><b className="mt-2 block text-[17px]">Calibr8 City</b><p className="m-0 mt-1 text-[13px] text-muted">A living city theme: districts grow as you solve, one building per verified streak.</p></div></Card>
                     </div>
                   ),
                 },

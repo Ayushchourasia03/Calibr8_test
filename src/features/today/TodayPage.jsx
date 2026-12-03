@@ -141,6 +141,22 @@ export function TodayPage() {
               ))}
             </div>
           </section>
+
+          <section aria-labelledby="lv-t">
+            <SectionHead id="lv-t" title="Your levels"><button type="button" className="cursor-pointer text-accent-text" onClick={() => setLevelsOpen(true)}>Edit levels</button></SectionHead>
+            <Card>
+              <ul className="m-0 grid list-none gap-x-8 p-0 sm:grid-cols-2">
+                {(topics.data ?? []).slice(0, 6).map((t) => (
+                  <li key={t.slug} className="flex items-center gap-3 border-b border-line py-3 max-sm:last:border-b-0 sm:[&:nth-last-child(-n+2)]:border-b-0">
+                    <span className="grow truncate">{t.name}</span>
+                    <Status health={t.health} />
+                    <Tag tone={t.level}>{LEVEL_LABEL[t.level]}</Tag>
+                  </li>
+                ))}
+              </ul>
+              <HealthLegend className="mt-4" />
+            </Card>
+          </section>
         </div>
 
         <aside className="flex flex-col gap-4 lg:sticky lg:top-[94px]" aria-label="Your progress">
@@ -158,25 +174,12 @@ export function TodayPage() {
               {weak.map((t) => (
                 <Fragment key={t.slug}>
                   <IconBox><Icon name={t.icon} size={15} /></IconBox>
-                  <div className="min-w-0 grow"><b>{t.name}</b><div className="text-[13px] text-muted"><Status health={t.health} /> · rating {t.rating}</div></div>
+                  <div className="min-w-0 grow"><b>{t.name}</b><div className="flex flex-wrap items-center gap-x-1.5 text-[13px] text-muted"><Status health={t.health} /><span className="tabular-nums" title="Topic rating">· {t.rating}</span></div></div>
                   <Button size="sm" variant="soft" to={`/library/${t.slug}`}>Practise</Button>
                 </Fragment>
               ))}
             </List>
             <Banner className="mt-3"><span className="text-[13px]">Most common failure: <b>time limit exceeded</b> (6 of last 14). Try the <Link to="/algorithms/sliding-window">sliding window</Link> pattern note.</span></Banner>
-          </Card>
-          <Card>
-            <CardHead as="h3" title="Your levels"><button type="button" className="cursor-pointer text-[13px] text-accent-text underline" onClick={() => setLevelsOpen(true)}>Edit</button></CardHead>
-            <List>
-              {(topics.data ?? []).slice(0, 6).map((t) => (
-                <Fragment key={t.slug}>
-                  <span className="grow">{t.name}</span>
-                  <Status health={t.health} />
-                  <Tag tone={t.level}>{LEVEL_LABEL[t.level]}</Tag>
-                </Fragment>
-              ))}
-            </List>
-            <HealthLegend className="mt-3" />
           </Card>
           <Card variant="feature">
             <div className="flex items-center gap-3"><IconBox grad><Video size={18} aria-hidden="true" /></IconBox><div><b>Up next: {d.nextVideo.title}</b><p className="m-0 text-[13px] text-muted">{d.nextVideo.minutes}-minute concept video before your next idea.</p></div></div>

@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { Award, ChevronRight, GitBranch, Lock, Puzzle, Unlock } from 'lucide-react';
 import { useLibrary } from '@/api/hooks';
 import { LEVEL_LABEL } from '@/config';
+import { cn } from '@/lib/utils';
 import { Button, Card, HealthLegend, Icon, IconBox, PageHeader, ProgressBar, Query, SectionHead, Status, Tag } from '@/components/ui';
 
 export function LibraryPage() {
@@ -24,9 +25,9 @@ export function LibraryPage() {
             </Card>
             <section aria-labelledby="ar-t">
               <SectionHead id="ar-t" title="Five areas" />
-              <div className="grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(240px,1fr))]">
-                {areas.map((a) => (
-                  <Card key={a.id} to={a.to} className="flex flex-col gap-2.5">
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+                {areas.map((a, i) => (
+                  <Card key={a.id} to={a.to} className={cn('flex flex-col gap-2.5', i < 2 ? 'lg:col-span-3' : 'lg:col-span-2', i === areas.length - 1 && 'max-lg:sm:col-span-2')}>
                     <div className="flex items-center justify-between"><IconBox grad size="lg"><Icon name={a.icon} size={22} /></IconBox><Tag>{a.count.toLocaleString('en-IN')} items</Tag></div>
                     <h3 className="mt-2 mb-0 text-[17px]">{a.name}</h3>
                     <p className="m-0 text-[13px] text-muted">{a.blurb}</p>
@@ -40,7 +41,7 @@ export function LibraryPage() {
               <div className="grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(240px,1fr))]">
                 {topics.map((t) => (
                   <Card key={t.slug} to={t.slug === 'sql' ? '/sql/second-highest-salary' : `/library/${t.slug}`} className="flex flex-col gap-2.5">
-                    <div className="flex items-center justify-between gap-2"><span className="flex items-center gap-2"><IconBox size="sm"><Icon name={t.icon} size={15} /></IconBox><b>{t.name}</b></span><Status health={t.health} /></div>
+                    <div className="flex items-center gap-3"><IconBox size="sm"><Icon name={t.icon} size={15} /></IconBox><span className="min-w-0"><b className="block truncate">{t.name}</b><Status health={t.health} /></span></div>
                     <div className="flex justify-between text-[13px] text-muted"><span>Sample set</span><b className="text-fg">{t.sample} / 6</b></div>
                     <ProgressBar size="sm" value={t.sample / 6} tone={t.health === 'none' ? 'accent' : t.health} label={`${t.name} sample set`} />
                     <div className="flex items-center justify-between text-[13px]">
